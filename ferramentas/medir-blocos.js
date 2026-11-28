@@ -10,7 +10,7 @@ const CONT = ['.hero .wrap', '.hero-copy', '.head', '.stack', '.final .wrap', '.
 (async () => {
   const w = +(process.argv[2] || 390);
   const b = await chromium.launch();
-  for (const u of ['/', '/iecc/', '/mentoria/']) {
+  for (const u of ['/', '/grau-i/']) {
     const p = await b.newPage({ viewport: { width: w, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
     await p.goto('http://localhost:8765' + u); await p.waitForTimeout(900);
     await p.addStyleTag({ content: '.topbar{position:static!important}' });
