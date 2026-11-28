@@ -5,7 +5,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch();
-  const urls = process.argv.slice(2).length ? process.argv.slice(2) : ['http://localhost:8765/','http://localhost:8765/iecc/'];
+  const urls = process.argv.slice(2).length ? process.argv.slice(2) : ['http://localhost:8765/','http://localhost:8765/grau-i/'];
   for (const url of urls) for (const w of [390,1280]) {
     const p = await b.newPage({ viewport: { width: w, height: 800 } });
     await p.goto(url); await p.waitForTimeout(1000);

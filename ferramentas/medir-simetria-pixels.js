@@ -5,7 +5,7 @@
 const { chromium } = require('playwright');
 const { PNG } = require(require.resolve('pngjs', { paths: [process.env.PNGJS_DIR || __dirname] }));
 (async () => {
-  const urls = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/iecc/', '/mentoria/'].map(u => 'http://localhost:8765' + u);
+  const urls = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/grau-i/'].map(u => 'http://localhost:8765' + u);
   const b = await chromium.launch();
   for (const url of urls) for (const w of [390, 1280]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });

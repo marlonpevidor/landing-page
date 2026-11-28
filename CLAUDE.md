@@ -1,56 +1,63 @@
-# Site do professor Marlon Pevidor
+# Site do Cassiciacum (professor Marlon Pevidor)
 
 Site estático (HTML + CSS + JS puro, sem build), publicado no Cloudflare Pages a partir do branch `main`.
 Endereços: `marlonpevidor.pages.dev` (principal) e `curso-iecc.pages.dev` (antigo, mesmo site; não apagar).
+O site gira em torno do **Cassiciacum**, um *studium* (casa de estudos) de formação de professores cristãos clássicos,
+organizado em quatro graus (I a IV).
 
 ## Estrutura
-- Todas as páginas seguem o MESMO modelo estético (o da página da mentoria) e usam só `estilo.css`.
-  Partes comuns: barra clara no topo (escudo + "Marlon Pevidor" levando à página inicial, menu à direita;
-  no celular, marca e menu centralizados), seções separadas por linhas finas, rodapé com *Nisi Dominus, frustra.* e a fonte "Salmo 127:1".
-- `index.html`: página inicial do professor. Abertura com texto à esquerda e a foto em círculo à direita
-  (`assets/marlon.webp`), cursos em cartões numerados (I, II, III, classe `.pillar`), faixa cobalto da mentoria,
-  livro, professor (com quadro de formação), oferta Pix e chamada final.
-- `<sigla>/index.html`: uma página por curso. Ex.: `iecc/` = Introdução à Educação Cristã Clássica.
-  Novos cursos: copiar `iecc/index.html` para uma pasta nova (`hpc/`, etc.), trocar conteúdo e lista `MODULOS`,
-  e adicionar o cartão do curso na seção `#cursos` de `index.html`.
-- `mentoria/index.html`: página interna como as de curso (mesmo topo e estilo). Conteúdo da mentoria do professor;
-  a foto NÃO aparece nela (fica na abertura da página inicial).
+- Todas as páginas seguem o MESMO modelo estético e usam só `estilo.css`. Partes comuns: barra clara no topo
+  (escudo + "Marlon Pevidor"; menu à direita; no celular, marca e menu centralizados), seções separadas por linhas
+  finas, rodapé com *Nisi Dominus, frustra.* e a fonte "Salmo 127:1".
+- `index.html` (`/`): página inicial do Cassiciacum. Menu: Cursos (#cursos), Livro (#livro), Sobre (#sobre).
+  Camadas: abertura com foto (legenda "Marlon Pevidor / Fundador do Cassiciacum"); #cursos com os quatro graus em
+  cartões 2 × 2 (`.pillars.two`; só o Grau I é clicável); faixa azul #metodo (`.band.four`: lectio, quaestio,
+  disputatio, determinatio); #livro; #sobre (biografia com `.byline`, quadro de termos e o bloco "A história do
+  Cassiciacum", `.historia`); chamada final com "Veja o Grau I" e "Fale comigo no WhatsApp" (o número não aparece na tela).
+- `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
+  Como funciona, Aulas, Perguntas, Cassiciacum (`../#cursos`). Camadas: abertura (`.hero.solo`), #sobre (`.story`
+  + Jeremias 6:16), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
+  com preços e botões de matrícula, seguidos de `.note`), #aulas (sala de aula), #perguntas, chamada final.
+- Saíram do site (nov./2026): a página da mentoria, a página do curso gratuito antigo (iecc) e a oferta via Pix.
+  `_redirects` (Cloudflare Pages) manda `/mentoria/` e `/iecc/` para `/grau-i/` (301).
+  `pix.js` e `qrcode.js` continuam no repositório, mas NÃO são carregados por nenhuma página.
 - `site.js` (em todas as páginas, `defer`): mede a altura real da barra do topo e grava em `--topbar-h`;
   `html { scroll-padding-top: calc(var(--topbar-h) - 1px) }` faz os links do menu pararem exatamente no início
-  da camada, com a linha de cima dela escondida sob a linha da barra. Toda página nova precisa de `site.js`.
-- Sala de aula (páginas de curso): usa a API oficial de vídeo do YouTube (`youtube.com/iframe_api`).
-  Guarda no navegador (localStorage, chave `<sigla>-progresso`) a última aula, o minuto em que parou cada aula
-  (a cada 5 s, ao pausar e ao sair da página) e as aulas assistidas (≥ 90%). Ao voltar, abre a última aula no
-  minuto salvo, com o aviso "Você parou em 3:10…"; selos na lista: Assista / Parou em 3:10 / ✓ Assistida / Em breve;
-  botão da abertura vira "Continue de onde parou: aula N (m:ss)". Ao terminar uma aula, abre e toca sozinha a próxima
-  publicada. O progresso fica só naquele aparelho/navegador (não há login). Em novos cursos, trocar a chave.
-- `pix.js` + `qrcode.js` (MIT, local): oferta via Pix. Chave, nome, cidade e valores no início de `pix.js`.
-- Cada página de curso tem suas próprias perguntas frequentes; a página inicial não tem.
-- `/#aula-N` redireciona para `/iecc/#aula-N` (links antigos das descrições do YouTube).
-- Toda página interna volta à página inicial tocando na marca do topo (`../`). Páginas de curso têm "Outros cursos";
-  a mentoria NÃO tem link para cursos no menu (só seções da própria página).
-  Na página inicial, a marca usa `href="#top"`: só sobe ao início, sem recarregar a página.
+  da camada. Toda página nova precisa de `site.js`.
+- Sala de aula (páginas de grau): API oficial do YouTube; progresso no navegador (localStorage, chave
+  `<grau>-progresso`, ex.: `grau-i-progresso`): última aula, minuto em que parou (a cada 5 s, ao pausar, ao sair)
+  e aulas assistidas (≥ 90%). Cada aula de `MODULOS` tem `gratuita: true/false`:
+  sem `youtube` → "Em breve"; com link e gratuita → "Assista" e toca; com link e `gratuita: false` → selo
+  "Para alunos" com cadeado, o vídeo NÃO é carregado e aparecem os botões de matrícula. A passagem automática
+  só vai para a próxima aula publicada E gratuita. Contador: "{publicadas} de {total} aulas publicadas · {n} gratuitas"
+  (gratuitas = publicadas e gratuitas). O bloqueio é só visual: o link do YouTube fica no código-fonte.
+- Constantes no topo do script de cada grau: `HOTMART_LECTIO_URL` e `HOTMART_COLLEGIUM_URL` (links de pagamento).
+  Vazias → botões desativados com "Matrículas em fevereiro de 2027".
+- Toda página interna volta à página inicial pela marca do topo (`../`); na página inicial a marca usa `#top`.
 - Marca do topo bem maior que o menu: "MARLON PEVIDOR" 1,15rem (celular 1,05rem) e escudo 38 px (celular 34 px);
   links do menu 0,8rem (celular 0,74rem).
-- Abaixo da foto da abertura: ~30 px visíveis do anel até o nome e ~15 px do nome até a linha de baixo (proporção 2:1).
-  O anel fica 12 px fora da foto: `figcaption { margin-top: calc(12px + 2rem) }`.
-- No celular (foto acima do texto), pedido do professor: espaço do início da camada até o anel = espaço do anel
-  até o nome = 36 px (`--photo-gap`). Por isso a abertura da página inicial no celular tem 36 px em cima,
-  e não 64 (exceção à regra de simetria da camada; o "embaixo" continua 64).
-- Barra do topo no celular: espaço visível IGUAL (22 px, `--tb-gap`) entre borda de cima, marca, cada linha do menu
-  e borda de baixo; cada link tem área de toque de ~34 px (`--tap-y`) e ~29 px entre palavras.
-- Página inicial: TODOS os links do menu descem para seções da própria página (Cursos, Mentoria, Livro, Sobre).
-  "Mentoria" desce até a faixa `#mentoria`; só o botão da faixa leva a `mentoria/`.
-- Abertura da página inicial: rótulo "Autor e educador cristão clássico"; abaixo da foto, só "Marlon Pevidor"
-  (igual à marca do topo), em fonte maior. Seção "O professor": foto pequena em círculo à esquerda do rótulo e do nome (`.byline`).
-  Páginas de curso e a mentoria NÃO têm seção do professor/biografia (quem chega já passou pela página inicial).
-- Links do menu repetem o rótulo da seção de destino (ex.: menu "Como funciona" → seção "Como funciona");
-  só os BOTÕES usam imperativo ("Veja como funciona").
+- Abaixo da foto da abertura: ~30 px visíveis do anel até o nome e ~15 px do nome até a linha de baixo (2:1).
+  No celular: espaço do início da camada até o anel = do anel até o nome = 36 px (`--photo-gap`).
+- Barra do topo no celular: espaço visível IGUAL (22 px, `--tb-gap`) entre borda, marca, linhas do menu e borda.
+- Links do menu repetem o rótulo da seção de destino; só os BOTÕES usam imperativo.
+- Perguntas frequentes: o texto de cada `<summary>` vai dentro de um `<span>` (senão palavras em `<em>` estouram
+  a largura no celular). Botões com `<em>` no texto também levam `<span>` em volta do texto.
+- Livro na Amazon (seção #livro da página inicial): https://a.co/d/00ePqFWon — QUEBRADO ("Page Not Found");
+  o professor vai mandar o link completo. Não mexer até lá.
 
-- Livro na Amazon: https://a.co/d/00ePqFWon. Botão "Adquira seu exemplar na Amazon" (`.btn-primary`, nova aba)
-  na seção do livro da página inicial e da página do curso; a capa desenhada também leva ao link.
+### Passo a passo: abrir a página de um novo grau (II, III, IV)
+1. Copie `grau-i/` para `grau-ii/` (ou iii, iv). Os caminhos `../` continuam válidos.
+2. No `<head>`: `title`, `description`, `canonical`, `og:url`, `og:title`, `og:description`,
+   `og:image` (`https://marlonpevidor.pages.dev/grau-ii/compartilhar.png?v=1`).
+3. Troque os textos de cada camada (abertura, #sobre, faixa, #para-quem, #como-funciona, #perguntas, final).
+4. No script: troque `CHAVE` para `"grau-ii-progresso"`, preencha `HOTMART_LECTIO_URL`/`HOTMART_COLLEGIUM_URL`
+   (ou deixe vazias) e substitua `MODULOS`.
+5. Na página inicial (#cursos), transforme o cartão do grau em `<a class="pillar" href="grau-ii/">` e troque
+   "Em breve" por "Acesse →".
+6. Inclua a página em `ferramentas/gerar-imagens-compartilhamento.js`, `medir-blocos.js` e
+   `medir-simetria-pixels.js`; gere a imagem; rode as verificações; confira 390 px e 1440 px sem rolagem lateral.
 
-## Identidade visual (modelo da mentoria)
+## Identidade visual
 - Fontes: Cormorant Garamond (títulos, citações, numerais) e Libre Franklin (texto, rótulos em maiúsculas, botões).
   Não usar Cinzel: o "Ã" some em alguns navegadores.
 - Paleta tirada da foto (azulejo cobalto e creme), tokens em `:root` de `estilo.css`: `--paper #F3EEE4`,
@@ -58,7 +65,7 @@ Endereços: `marlonpevidor.pages.dev` (principal) e `curso-iecc.pages.dev` (anti
   `--on-cobalt`. Há tema escuro automático (`prefers-color-scheme`); usar sempre os tokens, nunca cores soltas.
 - Componentes (classes do modelo): `.caps` (rótulo azul), `.head`, `.lede`, `.btn-primary`/`.btn-ghost`, `.hero`
   (`.hero.solo` sem foto), `.portrait`+`.ring`, `.band` (faixa cobalto; `.band.three`), `.story`, `blockquote`,
-  `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.center` (oferta),
+  `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.pillars.two`, `.band.four`, `.note`, `.historia`,
   sala de aula (`.player-grid`, `.stage`, `.syllabus`). Títulos com parte final em `<em>` (itálico cobalto).
 - Símbolo: escudo com ponta no topo e, dentro, a cruz "cross-fill" da Phosphor Icons (licença MIT), em `currentColor`
   (cobalto no topo claro). Escolha do professor: não trocar sem pedir. Proporção: linha 2,3 (viewBox 40), cruz em
@@ -67,11 +74,15 @@ Endereços: `marlonpevidor.pages.dev` (principal) e `curso-iecc.pages.dev` (anti
   e `apple-touch-icon.png` (180x180, fundo creme, usado por favoritos e tela inicial do iPhone/Firefox iOS),
   além de `manifest.webmanifest` (ícones `icon-192-fundo.png` e `icon-512.png`, fundo creme).
   Toda página nova precisa dos `<link>` de ícone, do manifesto e do `theme-color` no `<head>` (copiar de `index.html`).
-- Imagens de compartilhamento: `compartilhar.png`, `iecc/compartilhar.png`, `mentoria/compartilhar.png`, geradas com
+- Imagens de compartilhamento: `compartilhar.png` e `grau-i/compartilhar.png`, geradas com
   `node ferramentas/gerar-imagens-compartilhamento.js` (servidor local ligado). NÃO se atualizam sozinhas:
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
 
 ## Estilo de escrita — regra obrigatória (preferência do professor)
+- Norma culta (Bechara). Maiúsculas só no início de frase e em nomes próprios (os rótulos em caixa alta vêm do CSS).
+  Evitar "é sobre" / "não é sobre". Sempre "cristã clássica", nunca "clássica cristã".
+- Textos entregues pelo professor como "revisados" são copiados LITERALMENTE (só se acrescenta itálico em latim e
+  em títulos de obras). Se contrariarem alguma regra abaixo, copiar assim mesmo e avisar no relatório.
 - Nunca usar artigo definido antes de pronome possessivo (meu, minha, seu, sua, nosso, nossa e plurais),
   nem nas contrações. Escrever: "de sua família", "em seu ritmo", "a seu filho", "por sua oferta", "sua jornada".
   Evitar: "da sua", "do seu", "na sua", "no seu", "à sua", "ao seu", "pela sua", "a sua jornada".
@@ -88,10 +99,10 @@ Endereços: `marlonpevidor.pages.dev` (principal) e `curso-iecc.pages.dev` (anti
   Títulos e descrições das aulas (`MODULOS`) aceitam `<em>`.
 - Tríade sempre em ordem alfabética: "beleza, bondade e verdade".
 - Rodapé IGUAL em todas as páginas: *Nisi Dominus, frustra.* (itálico, sem tradução) e, embaixo, a fonte
-  "Salmo 127:1" (a frase é da Vulgata, Sl 127:1; NÃO é de Tomás de Aquino). O professor não quer o próprio nome
-  sob a frase, para não parecer autoria. Mateus 12:34 (ARA) fica na seção "Por que esta mentoria existe" da mentoria.
+  "Salmo 127:1" (Vulgata, Sl 127:1; NÃO é de Tomás de Aquino). É também o lema do Cassiciacum.
 - Botões e chamadas de ação SEMPRE no imperativo (você): "Veja os cursos gratuitos", "Conheça o professor",
-  "Acesse →", "Assista à primeira aula", "Comece pelo curso de introdução", "Copie o código Pix", "Fale comigo no WhatsApp". Bio: "uma escola online que serve famílias educadoras".
+  "Acesse →", "Assista à primeira aula", "Veja o Grau I", "Matricule-se na lectio", "Fale comigo no WhatsApp".
+  Bio: "uma escola online que serve famílias educadoras".
 - Verificar com: `grep -rniP "\b(d|n|pel)?[oa]s?\s+(meu|minha|seu|sua|nosso|nossa)s?\b" --include=*.html .`
 
 ## Simetria — regra obrigatória (o professor faz questão)
@@ -138,21 +149,24 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - Forma de trabalho combinada: ir guardando as alterações no branch (commit + push, sem abrir PR) e só abrir
   o pull request QUANDO o professor pedir, já com todas as alterações acumuladas. Ao entregar, dar o link do PR
   logo no início da resposta (se o anterior já foi publicado, abrir um novo). As alterações já aparecem na prévia
-  do Cloudflare: https://claude-magical-knuth-bllvp8.marlonpevidor.pages.dev
+  do Cloudflare do branch: https://<branch-com-hifens>.marlonpevidor.pages.dev
+  (ex.: branch `claude/cassiciacum` → https://claude-cassiciacum.marlonpevidor.pages.dev)
   Cloudflare atualiza sozinho em ~1 minuto.
-- Textos em português do Brasil, a partir do material do professor (Google Drive):
-  livro *Como transformar a mente e o coração de sua família através da educação cristã clássica*
-  (versão mais recente: Google Doc de 29/08/2025) e roteiro dos módulos do curso.
+- Textos em português do Brasil. Mapa do site anterior à reforma do Cassiciacum: `levantamento-site/CONTEUDO.md`
+  (pasta local, não versionada).
 
 ## Cursos pagos (decisão do professor)
-- NÃO construir login, cadastro nem pagamento no site. Cursos pagos ficam numa plataforma de cursos
-  (Hotmart, Kiwify, Eduzz ou similar: área de membros com vídeos protegidos, pagamento, LGPD).
-- No site: cartão do curso na seção "Cursos" com selo de pago + página de venda no modelo do site;
-  o botão (imperativo, ex.: "Garanta sua vaga") leva ao link de pagamento da plataforma.
-- Vídeos de curso pago NUNCA no YouTube não listado (quem tem o link assiste).
+- NÃO construir login, cadastro nem pagamento no site. O pagamento e as aulas pagas ficam na Hotmart (área de
+  membros com vídeos protegidos). O site tem só a página de venda de cada grau e a sala de aula com as aulas
+  gratuitas (as pagas aparecem listadas com cadeado).
+- Os botões "Matricule-se na lectio / no collegium" usam `HOTMART_LECTIO_URL` e `HOTMART_COLLEGIUM_URL`.
+- Vídeos de aulas pagas: hospedar na Hotmart, não no YouTube (link não listado continua visível no código-fonte).
+- Grau I: lectio gravada R$ 247/mês; collegium R$ 447/mês (substitui a lectio); 12 meses a partir da entrada;
+  collegium com 4 encontros online por ano (sábados de abril, junho, setembro e novembro), 5 a 12 alunos.
 
 ## Pendências conhecidas
-- Capa do livro (imagem real); mentoria "A mente bem educada" (confirmar se existe);
-  vídeos soltos `IMG_0144.MOV` e `IMG_0906.MOV` na pasta do curso.
-- Links do YouTube das 38 aulas do IECC (campo `youtube` em `MODULOS`).
-- Lista final dos cursos (Panorama da História da Igreja, Seminário e outros).
+- Links da Hotmart (`HOTMART_LECTIO_URL`, `HOTMART_COLLEGIUM_URL`) em `grau-i/index.html`.
+- Link da Amazon quebrado (#livro); capa real do livro.
+- Aulas e vídeos do Grau I (hoje 2 aulas, ambas gratuitas e sem vídeo).
+- Datas exatas dos encontros do collegium.
+- Legenda "Fundador do Cassiciacum" abaixo da foto (a confirmar).
