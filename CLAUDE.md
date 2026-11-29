@@ -13,7 +13,14 @@ organizado em quatro graus (I a IV).
   Camadas: abertura com foto (legenda "Marlon Pevidor / Fundador do Cassiciacum"); #cursos com os quatro graus em
   cartões 2 × 2 (`.pillars.two`; só o Grau I é clicável); faixa azul #metodo (`.band.four`: lectio, quaestio,
   disputatio, determinatio); #livro; #sobre (biografia com `.byline`, quadro de termos e o bloco "A história do
-  Cassiciacum", `.historia`); chamada final com "Veja o Grau I" e "Fale comigo no WhatsApp" (o número não aparece na tela).
+  Cassiciacum", `.historia`, seguido do bloco "Profissão de fé", `#profissao-de-fe`, mesmo formato `.historia`,
+  com o resumo e o botão "Ler a profissão de fé" → `profissao-de-fe/`); chamada final com "Veja o Grau I" e
+  "Fale comigo no WhatsApp" (o número não aparece na tela).
+- `profissao-de-fe/index.html` (`/profissao-de-fe/`): profissão de fé do Cassiciacum (Confissão de Fé Batista de
+  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial (`../#cursos`, `../#livro`,
+  `../#sobre`). Camadas: abertura `.hero.solo` só com o H1; uma camada por H2 (`.stack`); as duas listas em
+  `ul.lista` (✦ azul, começo de cada item em `<strong>`); fecho em itálico centralizado (`section.center` + `.note`).
+  Usa a imagem de compartilhamento da página inicial. Não há sitemap no site.
 - `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
   Como funciona, Aulas, Perguntas, Cassiciacum (`../#cursos`). Camadas: abertura (`.hero.solo`), #sobre (`.story`
   + Jeremias 6:16), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
@@ -65,7 +72,7 @@ organizado em quatro graus (I a IV).
   `--on-cobalt`. Há tema escuro automático (`prefers-color-scheme`); usar sempre os tokens, nunca cores soltas.
 - Componentes (classes do modelo): `.caps` (rótulo azul), `.head`, `.lede`, `.btn-primary`/`.btn-ghost`, `.hero`
   (`.hero.solo` sem foto), `.portrait`+`.ring`, `.band` (faixa cobalto; `.band.three`), `.story`, `blockquote`,
-  `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.pillars.two`, `.band.four`, `.note`, `.historia`,
+  `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.pillars.two`, `.band.four`, `.note`, `.historia`, `.lista`,
   sala de aula (`.player-grid`, `.stage`, `.syllabus`). Títulos com parte final em `<em>` (itálico cobalto).
 - Símbolo: escudo com ponta no topo e, dentro, a cruz "cross-fill" da Phosphor Icons (licença MIT), em `currentColor`
   (cobalto no topo claro). Escolha do professor: não trocar sem pedir. Proporção: linha 2,3 (viewBox 40), cruz em
@@ -133,6 +140,8 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
   último texto de cada bloco (bloco `@supports` no fim de `estilo.css`). Sem isso, rótulos `.caps` no topo das
   camadas sobravam ~7 px a mais. Elementos que desenham além da caixa (sombra da capa, anel da foto) compensam
   com margem (`.book-cover { margin-bottom: 12px }`, `.byline img { margin-block: 5px }`).
+  Quando o H1 abre a camada sem rótulo acima, `.hero-copy > h1:first-child { margin-top: .1em }` compensa as
+  hastes altas e os acentos que passam da altura das maiúsculas.
 
 **Verificação antes de entregar qualquer página nova ou alterada:**
 1. `python3 -m http.server 8765` na raiz.
