@@ -457,6 +457,5 @@ a.book-cover:hover { transform: translateY(-2px); }
 
 /* Rótulo da camada .story ocupando as duas colunas: a citação da direita alinha com o título */
 .story .wrap > .caps { grid-column: 1 / -1; }
-/* Chamada dentro do quadro de termos (Livro → Amazon) */
-.facts dd.cta a { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); text-decoration: none; }
-.facts dd.cta a:hover { text-decoration: underline; }
+/* Link dentro do quadro de termos (Livro → Amazon) */
+.facts dd a { color: var(--cobalt); text-underline-offset: .18em; }

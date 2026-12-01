@@ -10,28 +10,27 @@ organizado em quatro graus (I a IV).
   (escudo + "Marlon Pevidor"; menu à direita; no celular, marca e menu centralizados), seções separadas por linhas
   finas, rodapé com *Nisi Dominus, frustra.* e a fonte "Salmo 127:1".
 - `index.html` (`/`): página inicial do Cassiciacum, em sequência persuasiva (dez./2026). Menu (pedido do professor):
-  Metanoia (#problema, início da sequência problema → causa → virada → caminho), Os graus (#cursos),
-  Quem conduz (#sobre), Perguntas (#perguntas). Camadas, nesta ordem:
+  A transformação (#problema, início da sequência problema → causa → virada → caminho), O percurso (#cursos),
+  Quem conduz (#sobre), Perguntas (#perguntas). Os mesmos quatro links (com `../`) na página da profissão de fé. Camadas, nesta ordem:
   1. abertura (rótulo "Para professores cristãos", H1 "Antes da técnica, *a mente.*", foto com legenda
-     "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o Grau I" e "Conheça o método" → #caminho);
+     "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o percurso" → #cursos e "Conheça o método" → #metodo);
   2. #problema; 3. #causa (`.story`; o rótulo fica fora do `.stack` e ocupa as duas colunas, para a citação de
      Lucas 6:45 ARA alinhar com o título no computador); 4. #virada (*metanoia* com grego, tradução e pronúncia;
-     missão em `.note`); 5. #caminho ("método do iceberg") + faixa #metodo (`.band.four`); 6. #prova, rótulo
-     "Como decidir" (dois cartões `.pillars.two`: ementa → grau-i/#sobre e aula aberta → grau-i/#aula-1) e um bloco
-     #depoimentos COMENTADO/oculto; 7. #cursos (os quatro graus, 2 × 2; só o Grau I clicável); 8. #oferta (lectio
+     missão em `.note`); 5. #caminho ("método do iceberg") + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
+     2 × 2; só o Grau I clicável); 7. #prova, rótulo "Como decidir" (dois cartões `.pillars.two`: ementa →
+     grau-i/#sobre e "Aulas abertas" → grau-i/#aula-1) e um bloco #depoimentos COMENTADO/oculto; 8. #oferta (lectio
      R$ 247 e collegium R$ 447; botão "Veja como se matricular" → grau-i/#como-funciona); 9. #sobre "Quem conduz"
-     (`.byline`, quadro de termos com o item "Livro" `id="livro"`: título + "Adquira seu exemplar →" na Amazon,
+     (`.byline`, quadro de termos com o item "Livro" `id="livro"`: título em itálico + "(adquira seu exemplar)" em minúsculas, sem itálico, link para a Amazon),
      "A história do Cassiciacum" e "Profissão de fé" → `profissao-de-fe/`); 10. #perguntas; 11. chamada final
      ("Veja o Grau I" + WhatsApp; "Matrículas a partir de dezembro de 2026; aulas a partir de fevereiro de 2027.").
   Os links de pagamento ficam SÓ em grau-i (constantes da Hotmart); a página inicial leva para lá.
 - `profissao-de-fe/index.html` (`/profissao-de-fe/`): profissão de fé do Cassiciacum (Confissão de Fé Batista de
-  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial (`../#cursos`, `../#livro`,
-  `../#sobre`). Camadas: abertura `.hero.solo` só com o H1; uma camada por H2 (`.stack`); as duas listas em
+  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial. Camadas: abertura `.hero.solo` só com o H1; uma camada por H2 (`.stack`); as duas listas em
   `ul.lista` (✦ azul, começo de cada item em `<strong>`); fecho em itálico centralizado (`section.center` + `.note`).
   Usa a imagem de compartilhamento da página inicial. Não há sitemap no site.
 - `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
-  Como funciona, Aulas, Perguntas, Cassiciacum (`../#cursos`). Camadas: abertura (`.hero.solo`), #sobre (`.story`
-  + Jeremias 6:16), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
+  Como funciona, Aulas, Perguntas, O percurso (`../#cursos`). Camadas: abertura (`.hero.solo`, rótulo
+  "Grau I do Cassiciacum (1 ano)"), #sobre (`.story` + Jeremias 6:16, alinhada com o título), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
   com preços e botões de matrícula, seguidos de `.note`), #aulas (sala de aula), #perguntas, chamada final.
 - Saíram do site (nov./2026): a página da mentoria, a página do curso gratuito antigo (iecc) e a oferta via Pix.
   `_redirects` (Cloudflare Pages) manda `/mentoria/` e `/iecc/` para `/grau-i/` (301).
@@ -95,7 +94,8 @@ organizado em quatro graus (I a IV).
 
 ## Estilo de escrita — regra obrigatória (preferência do professor)
 - Travessão longo (—), com espaços, no lugar do ponto mediano (·) em rótulos, menu, rodapé, contadores e metadados
-  (title, og:title, manifesto). Ex.: "Grau I do Cassiciacum — 1 ano", "Aula 1 — Apresentação".
+  (title, og:title, manifesto). Ex.: "Aula 1 — Apresentação".
+- Os cartões de preço dizem só *Lectio* e *Collegium* (sem "gravada").
 - Palavra grega sempre com tradução e pronúncia aportuguesada: *metanoia* (μετάνοια, lê-se me-ta-NÓI-a).
 - "a DECC"; a DECC é "herdeira da Reforma". (O Cassiciacum, na profissão de fé: "herdeiro da Reforma".)
 - Não inventar depoimentos, números, resultados nem datas; não usar escassez ou urgência falsas.
