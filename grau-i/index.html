@@ -55,7 +55,7 @@
           <a class="btn btn-primary" id="cta-assistir" href="#aulas">Assista às aulas gratuitas</a>
           <a class="btn btn-ghost" href="#como-funciona">Veja como funciona</a>
         </div>
-        <ul class="facts-inline"><li id="meta-count">aulas</li><li>Entrada em qualquer mês</li><li>Matrículas a partir de fevereiro de 2027</li></ul>
+        <ul class="facts-inline"><li id="meta-count">aulas</li><li>Entrada em qualquer mês</li><li>Matrículas a partir de dezembro de 2026</li></ul>
       </div>
     </div>
   </section>
@@ -65,7 +65,7 @@
       <p class="caps">Sobre o grau</p>
       <div class="stack">
         <h2>Um livro, lido a fundo, que forma o professor inteiro.</h2>
-        <p>O Grau I é a porta de entrada do Cassiciacum. Em vez de uma pilha de leituras, um único livro, estudado com vagar: <em>The Liberal Arts Tradition</em>, sobre o paradigma PGMAFT (piedade, ginástica, música, artes liberais, filosofia e teologia).</p>
+        <p>O Grau I é a porta de entrada do Cassiciacum. Em vez de uma pilha de leituras, um único livro, estudado com vagar: <em>A tradição das artes liberais</em>, sobre o paradigma PGMAFT (piedade, ginástica, música, artes liberais, filosofia e teologia).</p>
         <p>Cada aula conduz a leitura comentada do texto, a <em lang="la">lectio</em>, e as perguntas que ele levanta, a <em lang="la">quaestio</em>. O professor não aprende só uma técnica: é formado por inteiro.</p>
         <p>Quem quiser participa também do <em lang="la">collegium</em>: quatro encontros por ano, <em>online</em>, com o mestre e um pequeno grupo, para disputar as questões da leitura.</p>
       </div>
@@ -236,7 +236,7 @@
 /* ==================================================================
    LINKS DE MATRÍCULA (Hotmart) — cole entre as aspas o link de pagamento
    que a Hotmart gerar para cada plano. Enquanto ficarem vazios, os botões
-   "Matricule-se…" aparecem desativados, com o texto "Matrículas em fevereiro de 2027".
+   "Matricule-se…" aparecem desativados, com o texto "Matrículas em dezembro de 2026".
    ================================================================== */
 // Plano "lectio gravada" (R$ 247 por mês): só as aulas gravadas do Grau I.
 const HOTMART_LECTIO_URL = "";
@@ -317,7 +317,7 @@ const proximaPublicada = (i) => { for (let k = i + 1; k < lessons.length; k++) i
 function botaoMatricula(url, texto, classe) {
   return url
     ? `<a class="btn ${classe}" href="${url}" target="_blank" rel="noopener"><span>${texto}</span></a>`
-    : `<button type="button" class="btn ${classe}" disabled>Matrículas em fevereiro de 2027</button>`;
+    : `<button type="button" class="btn ${classe}" disabled>Matrículas em dezembro de 2026</button>`;
 }
 
 function render() {
@@ -466,7 +466,7 @@ document.querySelectorAll(".matricula").forEach((a) => {
   const url = a.dataset.plano === "lectio" ? HOTMART_LECTIO_URL : HOTMART_COLLEGIUM_URL;
   if (url) { a.href = url; return; }
   const b = document.createElement("button");
-  b.type = "button"; b.className = a.className; b.disabled = true; b.textContent = "Matrículas em fevereiro de 2027";
+  b.type = "button"; b.className = a.className; b.disabled = true; b.textContent = "Matrículas em dezembro de 2026";
   a.replaceWith(b);
 });
 

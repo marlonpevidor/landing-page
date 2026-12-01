@@ -17,7 +17,7 @@ organizado em quatro graus (I a IV).
   2. #problema; 3. #causa (`.story`; o rótulo fica fora do `.stack` e ocupa as duas colunas, para a citação de
      Lucas 6:45 ARA alinhar com o título no computador); 4. #virada (*metanoia* com grego, tradução e pronúncia;
      missão em `.note`); 5. #caminho ("método do iceberg") + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
-     2 × 2; só o Grau I clicável); 7. #prova, rótulo "Como decidir" (dois cartões `.pillars.two`: ementa →
+     2 × 2; só o Grau I clicável); O rótulo de #cursos é "O percurso". 7. #prova, rótulo "Como decidir" (dois cartões `.pillars.two`: ementa →
      grau-i/#sobre e "Aulas abertas" → grau-i/#aula-1) e um bloco #depoimentos COMENTADO/oculto; 8. #oferta (lectio
      R$ 247 e collegium R$ 447; botão "Veja como se matricular" → grau-i/#como-funciona); 9. #sobre "Quem conduz"
      (`.byline`, quadro de termos com o item "Livro" `id="livro"`: título em itálico + "(adquira seu exemplar)" em minúsculas, sem itálico, link para a Amazon),
@@ -25,8 +25,8 @@ organizado em quatro graus (I a IV).
      ("Veja o Grau I" + WhatsApp; "Matrículas a partir de dezembro de 2026; aulas a partir de fevereiro de 2027.").
   Os links de pagamento ficam SÓ em grau-i (constantes da Hotmart); a página inicial leva para lá.
 - `profissao-de-fe/index.html` (`/profissao-de-fe/`): profissão de fé do Cassiciacum (Confissão de Fé Batista de
-  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial. Camadas: abertura `.hero.solo` só com o H1; uma camada por H2 (`.stack`); as duas listas em
-  `ul.lista` (✦ azul, começo de cada item em `<strong>`); fecho em itálico centralizado (`section.center` + `.note`).
+  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial. Camadas: abertura `.hero.solo` com o H1, o H2 "A confissão que a casa recebe" e o parágrafo; depois uma camada por H2 (`.stack`); as duas listas em
+  `ul.lista` (✦ azul, começo de cada item em `<strong>`); sem fecho próprio (o lema fica só no rodapé).
   Usa a imagem de compartilhamento da página inicial. Não há sitemap no site.
 - `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
   Como funciona, Aulas, Perguntas, O percurso (`../#cursos`). Camadas: abertura (`.hero.solo`, rótulo
@@ -46,7 +46,7 @@ organizado em quatro graus (I a IV).
   só vai para a próxima aula publicada E gratuita. Contador: "{publicadas} de {total} aulas publicadas · {n} gratuitas"
   (gratuitas = publicadas e gratuitas). O bloqueio é só visual: o link do YouTube fica no código-fonte.
 - Constantes no topo do script de cada grau: `HOTMART_LECTIO_URL` e `HOTMART_COLLEGIUM_URL` (links de pagamento).
-  Vazias → botões desativados com "Matrículas em fevereiro de 2027".
+  Vazias → botões desativados com "Matrículas em dezembro de 2026".
 - Toda página interna volta à página inicial pela marca do topo (`../`); na página inicial a marca usa `#top`.
 - Marca do topo bem maior que o menu: "MARLON PEVIDOR" 1,15rem (celular 1,05rem) e escudo 38 px (celular 34 px);
   links do menu 0,8rem (celular 0,74rem).
@@ -93,6 +93,7 @@ organizado em quatro graus (I a IV).
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
 
 ## Estilo de escrita — regra obrigatória (preferência do professor)
+- O livro do Grau I aparece SEMPRE com o título em português: *A tradição das artes liberais* (Kevin Clark e Ravi Scott Jain).
 - Travessão longo (—), com espaços, no lugar do ponto mediano (·) em rótulos, menu, rodapé, contadores e metadados
   (title, og:title, manifesto). Ex.: "Aula 1 — Apresentação".
 - Os cartões de preço dizem só *Lectio* e *Collegium* (sem "gravada").
