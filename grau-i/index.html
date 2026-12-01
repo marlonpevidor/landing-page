@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grau I: a tradição das artes liberais · Cassiciacum</title>
+<title>Grau I: a tradição das artes liberais — Cassiciacum</title>
 <meta name="description" content="Grau I do Cassiciacum: a tradição das artes liberais, com lectio gravada e collegium online, para professores e gestores cristãos clássicos.">
 <link rel="canonical" href="https://marlonpevidor.pages.dev/grau-i/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Cassiciacum">
 <meta property="og:url" content="https://marlonpevidor.pages.dev/grau-i/">
-<meta property="og:title" content="Grau I: a tradição das artes liberais · Cassiciacum">
+<meta property="og:title" content="Grau I: a tradição das artes liberais — Cassiciacum">
 <meta property="og:description" content="Grau I do Cassiciacum: a tradição das artes liberais, com lectio gravada e collegium online, para professores e gestores cristãos clássicos.">
 <meta property="og:image" content="https://marlonpevidor.pages.dev/grau-i/compartilhar.png?v=1">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
   <section class="hero solo">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="caps">Grau I do Cassiciacum · 1 ano</p>
+        <p class="caps">Grau I do Cassiciacum — 1 ano</p>
         <h1>A tradição das artes liberais</h1>
         <p class="lede">A filosofia da educação cristã clássica, estudada a fundo em um único livro, <em>The Liberal Arts Tradition</em>, de Kevin Clark e Ravi Scott Jain. Vai além do <em lang="la">trivium</em> e forma o professor inteiro, e não só o método.</p>
         <div class="actions">
@@ -357,7 +357,7 @@ function atualizarLista() {
   });
   const pub = lessons.filter((l) => l.id).length, livres = lessons.filter(acessivel).length;
   const vistas = lessons.filter((l, i) => acessivel(l) && prog.vistas[i]).length;
-  $("#progress").textContent = `${pub} de ${lessons.length} aulas publicadas · ${livres} ${livres === 1 ? "gratuita" : "gratuitas"}` + (vistas ? ` · ${vistas} assistida${vistas > 1 ? "s" : ""}` : "");
+  $("#progress").textContent = `${pub} de ${lessons.length} aulas publicadas — ${livres} ${livres === 1 ? "gratuita" : "gratuitas"}` + (vistas ? ` — ${vistas} assistida${vistas > 1 ? "s" : ""}` : "");
   // botão da abertura: retoma de onde a pessoa parou
   const cta = $("#cta-assistir");
   if (cta && prog.ultima !== null && acessivel(lessons[prog.ultima])) {
@@ -433,7 +433,7 @@ function show(i, scroll) {
       ? `<div class="placeholder">${lockIcon}<span>Esta aula é para alunos matriculados.</span><div class="actions">${botaoMatricula(HOTMART_LECTIO_URL, "Matricule-se na <em lang=\"la\">lectio</em>", "btn-primary")}${botaoMatricula(HOTMART_COLLEGIUM_URL, "Matricule-se no <em lang=\"la\">collegium</em>", "btn-ghost")}</div></div>`
       : `<div class="placeholder">${playIcon}<strong>EM BREVE</strong><span>Esta aula ainda não foi publicada.</span></div>`;
   }
-  $("#lesson-module").textContent = `Aula ${current + 1} · ${l.modulo}`;
+  $("#lesson-module").textContent = `Aula ${current + 1} — ${l.modulo}`;
   $("#lesson-title").innerHTML = l.titulo;
   $("#lesson-desc").innerHTML = l.descricao;
   const t = prog.tempos[current] || 0, aviso = $("#resume");
