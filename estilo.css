@@ -452,3 +452,5 @@ a.book-cover:hover { transform: translateY(-2px); }
 /* compensação óptica: quando o título abre a camada sem rótulo acima, as hastes altas (f, d, l) e os acentos
    sobem além da altura das maiúsculas; 0,1em devolve o mesmo espaço visível de cima e de baixo */
 .hero-copy > h1:first-child { margin-top: .1em; }
+/* botão logo abaixo de uma nota (camada da oferta, na página inicial) */
+.note + .actions { margin-top: var(--block-gap); }

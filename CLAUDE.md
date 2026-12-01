@@ -9,13 +9,22 @@ organizado em quatro graus (I a IV).
 - Todas as páginas seguem o MESMO modelo estético e usam só `estilo.css`. Partes comuns: barra clara no topo
   (escudo + "Marlon Pevidor"; menu à direita; no celular, marca e menu centralizados), seções separadas por linhas
   finas, rodapé com *Nisi Dominus, frustra.* e a fonte "Salmo 127:1".
-- `index.html` (`/`): página inicial do Cassiciacum. Menu: Cursos (#cursos), Livro (#livro), Sobre (#sobre).
-  Camadas: abertura com foto (legenda "Marlon Pevidor / Fundador do Cassiciacum"); #cursos com os quatro graus em
-  cartões 2 × 2 (`.pillars.two`; só o Grau I é clicável); faixa azul #metodo (`.band.four`: lectio, quaestio,
-  disputatio, determinatio); #livro; #sobre (biografia com `.byline`, quadro de termos e o bloco "A história do
-  Cassiciacum", `.historia`, seguido do bloco "Profissão de fé", `#profissao-de-fe`, mesmo formato `.historia`,
-  com o resumo e o botão "Ler a profissão de fé" → `profissao-de-fe/`); chamada final com "Veja o Grau I" e
-  "Fale comigo no WhatsApp" (o número não aparece na tela).
+- `index.html` (`/`): página inicial do Cassiciacum, em sequência persuasiva (dez./2026). Menu: O caminho (#caminho),
+  Quem conduz (#sobre), Os graus (#cursos), Perguntas (#perguntas). Camadas, nesta ordem:
+  1. abertura (rótulo "Para professores cristãos", H1 "Antes da técnica, *a mente.*", foto com legenda
+     "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o Grau I" e "Conheça o método" → #caminho);
+  2. #problema ("nós, professores", atrás da próxima técnica); 3. #causa (`.story`: a ideia da neutralidade,
+     antropologia bíblica, citação de Lucas 6:45 ARA); 4. #virada (*metanoia* com grego, tradução e pronúncia; missão
+     em `.note`); 5. #caminho (um livro, doze meses, quatro encontros; "método do iceberg") + faixa #metodo
+     (`.band.four`); 6. #sobre "Quem conduz" (`.byline`, 27 anos de sala, 17 sem integrar fé e pedagogia, quadro de
+     termos, "A história do Cassiciacum" e "Profissão de fé" com botão → `profissao-de-fe/`); 7. #prova (três cartões
+     do que existe: ementa PGMAFT → grau-i/#sobre, o livro → Amazon, `id="livro"`, a aula aberta → grau-i/#aula-1) e
+     um bloco #depoimentos COMENTADO/oculto, sem texto, para uso futuro; 8. #cursos (os quatro graus, cartões 2 × 2;
+     só o Grau I clicável); 9. #oferta (lectio R$ 247 e collegium R$ 447, mesmos valores de grau-i; botão
+     "Veja como se matricular" → grau-i/#como-funciona; comentário sobre a garantia não confirmada);
+     11. #perguntas (tempo, leitura em inglês, confessionalidade com link, escola não clássica, continuidade);
+     12. chamada final ("Veja o Grau I" + WhatsApp; "Matrículas a partir de fevereiro de 2027", que vem do código).
+  Os links de pagamento ficam SÓ em grau-i (constantes da Hotmart); a página inicial leva para lá.
 - `profissao-de-fe/index.html` (`/profissao-de-fe/`): profissão de fé do Cassiciacum (Confissão de Fé Batista de
   1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial (`../#cursos`, `../#livro`,
   `../#sobre`). Camadas: abertura `.hero.solo` só com o H1; uma camada por H2 (`.stack`); as duas listas em
@@ -86,6 +95,12 @@ organizado em quatro graus (I a IV).
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
 
 ## Estilo de escrita — regra obrigatória (preferência do professor)
+- Travessão longo (—), com espaços, no lugar do ponto mediano (·) em rótulos, menu, rodapé, contadores e metadados
+  (title, og:title, manifesto). Ex.: "Grau I do Cassiciacum — 1 ano", "Aula 1 — Apresentação".
+- Palavra grega sempre com tradução e pronúncia aportuguesada: *metanoia* (μετάνοια, lê-se me-ta-NÓI-a).
+- "a DECC"; a DECC é "herdeira da Reforma". (O Cassiciacum, na profissão de fé: "herdeiro da Reforma".)
+- Não inventar depoimentos, números, resultados nem datas; não usar escassez ou urgência falsas.
+  Garantia só se confirmada na Hotmart.
 - Norma culta (Bechara). Maiúsculas só no início de frase e em nomes próprios (os rótulos em caixa alta vêm do CSS).
   Evitar "é sobre" / "não é sobre". Sempre "cristã clássica", nunca "clássica cristã".
 - Textos entregues pelo professor como "revisados" são copiados LITERALMENTE (só se acrescenta itálico em latim e
@@ -106,7 +121,7 @@ organizado em quatro graus (I a IV).
   Títulos e descrições das aulas (`MODULOS`) aceitam `<em>`.
 - Tríade sempre em ordem alfabética: "beleza, bondade e verdade".
 - Rodapé IGUAL em todas as páginas: *Nisi Dominus, frustra.* (itálico, sem tradução) e, embaixo, a fonte
-  "Salmo 127:1" (Vulgata, Sl 127:1; NÃO é de Tomás de Aquino). É também o lema do Cassiciacum.
+  "Salmo 127:1" (Vulgata, Sl 127:1). É também o lema do Cassiciacum.
 - Botões e chamadas de ação SEMPRE no imperativo (você): "Veja os cursos gratuitos", "Conheça o professor",
   "Acesse →", "Assista à primeira aula", "Veja o Grau I", "Matricule-se na lectio", "Fale comigo no WhatsApp".
   Bio: "uma escola online que serve famílias educadoras".
@@ -159,7 +174,7 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
   o pull request QUANDO o professor pedir, já com todas as alterações acumuladas. Ao entregar, dar o link do PR
   logo no início da resposta (se o anterior já foi publicado, abrir um novo). As alterações já aparecem na prévia
   do Cloudflare do branch: https://<branch-com-hifens>.marlonpevidor.pages.dev
-  (ex.: branch `claude/cassiciacum` → https://claude-cassiciacum.marlonpevidor.pages.dev)
+  (ex.: branch `claude/copy-home` → https://claude-copy-home.marlonpevidor.pages.dev)
   Cloudflare atualiza sozinho em ~1 minuto.
 - Textos em português do Brasil. Mapa do site anterior à reforma do Cassiciacum: `levantamento-site/CONTEUDO.md`
   (pasta local, não versionada).
@@ -179,3 +194,5 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - Aulas e vídeos do Grau I (hoje 2 aulas, ambas gratuitas e sem vídeo).
 - Datas exatas dos encontros do collegium.
 - Legenda "Fundador do Cassiciacum" abaixo da foto (a confirmar).
+- Página inicial: depoimentos reais (bloco oculto), garantia da Hotmart, descrição do "método do iceberg",
+  resposta sobre leitura em inglês, sentido de "continuar custa menos" na oferta.
