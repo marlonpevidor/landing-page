@@ -454,3 +454,9 @@ a.book-cover:hover { transform: translateY(-2px); }
 .hero-copy > h1:first-child { margin-top: .1em; }
 /* botão logo abaixo de uma nota (camada da oferta, na página inicial) */
 .note + .actions { margin-top: var(--block-gap); }
+
+/* Rótulo da camada .story ocupando as duas colunas: a citação da direita alinha com o título */
+.story .wrap > .caps { grid-column: 1 / -1; }
+/* Chamada dentro do quadro de termos (Livro → Amazon) */
+.facts dd.cta a { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); text-decoration: none; }
+.facts dd.cta a:hover { text-decoration: underline; }
