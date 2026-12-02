@@ -1,13 +1,16 @@
-# Site do Cassiciacum (professor Marlon Pevidor)
+# Site do Cassiciacum
 
 Site estático (HTML + CSS + JS puro, sem build), publicado no Cloudflare Pages a partir do branch `main`.
-Endereços: `marlonpevidor.pages.dev` (principal) e `curso-iecc.pages.dev` (antigo, mesmo site; não apagar).
+Endereço novo (dez./2026): `cassiciacum.pages.dev` (projeto novo do Cloudflare Pages, ligado a este repositório).
+Endereços antigos, mantidos no ar enquanto Instagram e Hotmart forem atualizados: `marlonpevidor.pages.dev` e
+`curso-iecc.pages.dev` (não apagar). canonical, og:url, og:image e o schema.org já usam `cassiciacum.pages.dev`.
+O site é do INSTITUTO (voz institucional: "o Cassiciacum", "nós"); Marlon Pevidor é, por ora, o único mestre.
 O site gira em torno do **Cassiciacum**, um *studium* (casa de estudos) de formação de professores cristãos clássicos,
 organizado em quatro graus (I a IV).
 
 ## Estrutura
 - Todas as páginas seguem o MESMO modelo estético e usam só `estilo.css`. Partes comuns: barra clara no topo
-  (escudo + "Marlon Pevidor"; menu à direita; no celular, marca e menu centralizados), seções separadas por linhas
+  (escudo + "Cassiciacum"; menu à direita; no celular, marca e menu centralizados), seções separadas por linhas
   finas, rodapé com *Nisi Dominus, frustra.* e a fonte "Salmo 127:1".
 - `index.html` (`/`): página inicial do Cassiciacum, em sequência persuasiva (dez./2026). Menu (pedido do professor):
   A transformação (#problema, início da sequência problema → causa → virada → caminho), O percurso (#cursos),
@@ -18,15 +21,18 @@ organizado em quatro graus (I a IV).
      Lucas 6:45 ARA alinhar com o título no computador); 4. #virada (*metanoia* com grego, tradução e pronúncia;
      Romanos 2:4 ARA; missão em `.note`); 5. #caminho (dois livros, doze meses, quatro encontros) + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
      2 × 2; só o Grau I clicável); O rótulo de #cursos é "O percurso". 7. #prova, rótulo "Como decidir" (um cartão, "Aulas abertas" → grau-i/#aula-1) e um bloco #depoimentos COMENTADO/oculto; 8. #oferta (lectio
-     R$ 247 e collegium R$ 447; botão "Veja como se matricular" → grau-i/#como-funciona); 9. #sobre "Quem conduz"
-     (`.byline`, quadro de termos com o item "Livro" `id="livro"`: título em itálico + "(adquira seu exemplar)" em minúsculas, sem itálico, link para a Amazon),
+     R$ 247 e collegium R$ 447; botão "Veja como se matricular" → grau-i/#como-funciona); 9. #sobre "Quem conduz": cartões de mestre desenhados por `mestres.js` (lista `MESTRES`:
+     nome, papel, foto opcional, mini-biografia, parágrafos da biografia, quadro de termos). Acrescentar um professor =
+     acrescentar um item à lista, sem mexer no layout. Hoje há um cartão (Marlon Pevidor, "Fundador do Cassiciacum"), com
+     a biografia inteira e o quadro de termos; o item "Livro" (`id="livro"`) leva à Amazon;
      "A história do Cassiciacum" e "Profissão de fé" → `profissao-de-fe/`); 10. #perguntas; 11. chamada final
      ("Veja o Grau I" + WhatsApp; "Matrículas a partir de dezembro de 2026; aulas a partir de fevereiro de 2027.").
   Os links de pagamento ficam SÓ em grau-i (constantes da Hotmart); a página inicial leva para lá.
 - `profissao-de-fe/index.html` (`/profissao-de-fe/`): profissão de fé do Cassiciacum (Confissão de Fé Batista de
   1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial. Camadas: abertura `.hero.solo` com o H1, o H2 "A confissão que a casa recebe" e o parágrafo; depois uma camada por H2 (`.stack`); as duas listas em
   `ul.lista` (✦ azul, começo de cada item em `<strong>`); sem fecho próprio (o lema fica só no rodapé).
-  Usa a imagem de compartilhamento da página inicial. Não há sitemap no site.
+  Usa a imagem de compartilhamento da página inicial. Não há sitemap nem robots.txt no site.
+- `index.html` tem schema.org `EducationalOrganization` (JSON-LD no `<head>`), com Marlon Pevidor como `founder`.
 - `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
   Como funciona, Sala de aula, O percurso (`../#cursos`), Perguntas. Camadas: abertura (`.hero.solo`, rótulo
   "Grau I do Cassiciacum (1 ano)"), #sobre (`.story` + Jeremias 6:16, alinhada com o título), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
@@ -47,7 +53,7 @@ organizado em quatro graus (I a IV).
 - Constantes no topo do script de cada grau: `HOTMART_LECTIO_URL` e `HOTMART_COLLEGIUM_URL` (links de pagamento).
   Vazias → botões desativados com "Matrículas em dezembro de 2026".
 - Toda página interna volta à página inicial pela marca do topo (`../`); na página inicial a marca usa `#top`.
-- Marca do topo bem maior que o menu: "MARLON PEVIDOR" 1,15rem (celular 1,05rem) e escudo 38 px (celular 34 px);
+- Marca do topo bem maior que o menu: "CASSICIACUM" 1,15rem (celular 1,05rem) e escudo 38 px (celular 34 px);
   links do menu 0,8rem (celular 0,74rem).
 - Abaixo da foto da abertura: ~30 px visíveis do anel até o nome e ~15 px do nome até a linha de baixo (2:1).
   No celular: espaço do início da camada até o anel = do anel até o nome = 36 px (`--photo-gap`).
@@ -64,7 +70,7 @@ organizado em quatro graus (I a IV).
 ### Passo a passo: abrir a página de um novo grau (II, III, IV)
 1. Copie `grau-i/` para `grau-ii/` (ou iii, iv). Os caminhos `../` continuam válidos.
 2. No `<head>`: `title`, `description`, `canonical`, `og:url`, `og:title`, `og:description`,
-   `og:image` (`https://marlonpevidor.pages.dev/grau-ii/compartilhar.png?v=1`).
+   `og:image` (`https://cassiciacum.pages.dev/grau-ii/compartilhar.png?v=1`).
 3. Troque os textos de cada camada (abertura, #sobre, faixa, #para-quem, #como-funciona, #perguntas, final).
 4. No script: troque `CHAVE` para `"grau-ii-progresso"`, preencha `HOTMART_LECTIO_URL`/`HOTMART_COLLEGIUM_URL`
    (ou deixe vazias) e substitua `MODULOS`.
@@ -83,13 +89,18 @@ organizado em quatro graus (I a IV).
   (`.hero.solo` sem foto), `.portrait`+`.ring`, `.band` (faixa cobalto; `.band.three`), `.story`, `blockquote`,
   `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.pillars.two`, `.band.four`, `.note`, `.historia`, `.lista`,
   sala de aula (`.player-grid`, `.stage`, `.syllabus`). Títulos com parte final em `<em>` (itálico cobalto).
-- Símbolo: escudo com ponta no topo e, dentro, a cruz "cross-fill" da Phosphor Icons (licença MIT), em `currentColor`
-  (cobalto no topo claro). Escolha do professor: não trocar sem pedir. Proporção: linha 2,3 (viewBox 40), cruz em
-  escala 0.08 centralizada em (20, 19.2).
-- Ícones (escudo cobalto preenchido, cruz creme): `favicon.svg` (aba), `favicon-32.png`, `favicon.ico`, `icon-192.png`
-  e `apple-touch-icon.png` (180x180, fundo creme, usado por favoritos e tela inicial do iPhone/Firefox iOS),
-  além de `manifest.webmanifest` (ícones `icon-192-fundo.png` e `icon-512.png`, fundo creme).
-  Toda página nova precisa dos `<link>` de ícone, do manifesto e do `theme-color` no `<head>` (copiar de `index.html`).
+- Símbolo (dez./2026): a ARCADA — pórtico de quatro arcos de pedra dentro de um círculo; os quatro arcos são os
+  quatro graus. Substituiu o escudo com a cruz (arquivos antigos guardados em `arquivo-escudo/`, sem uso).
+  Três desenhos, todos gerados por `python3 ferramentas/gerar-logotipo.py` (e os PNG/ICO por
+  `node ferramentas/gerar-icones.js`):
+  - topo das páginas (`<svg class="simbolo">`, 38 px; celular 34 px): arcada larga, traço grosso, `currentColor`
+    (cobalto no tema claro, claro no tema escuro), `aria-hidden` porque o nome "Cassiciacum" vem ao lado;
+  - pequeno (`favicon.svg`, `favicon.ico` 16/32/48, `favicon-16.png`, `favicon-32.png`): grade de 16 px, anel, cornija,
+    quatro vãos de arco e embasamento, cobalto sobre disco creme;
+  - detalhado (`logo-cassiciacum.svg`, `logo-cassiciacum.png` 512 px para o schema.org, `apple-touch-icon.png` 180,
+    `icon-192.png`, `icon-512.png` sobre quadrado creme) e `logo-cassiciacum-creme.svg` (linhas creme, para fundo escuro).
+  Referências de ícone com `?v=2` (subir o número quando os ícones mudarem). Cores: só `--cobalt` #0B2A7A e `--paper` #F3EEE4.
+- Toda página nova precisa dos `<link>` de ícone, do manifesto e do `theme-color` no `<head>` (copiar de `index.html`).
 - Imagens de compartilhamento: `compartilhar.png` e `grau-i/compartilhar.png`, geradas com
   `node ferramentas/gerar-imagens-compartilhamento.js` (servidor local ligado). NÃO se atualizam sozinhas:
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
@@ -130,7 +141,7 @@ organizado em quatro graus (I a IV).
 - Rodapé IGUAL em todas as páginas: *Nisi Dominus, frustra.* (itálico, sem tradução) e, embaixo, a fonte
   "Salmo 127:1" (Vulgata, Sl 127:1). É também o lema do Cassiciacum.
 - Botões e chamadas de ação SEMPRE no imperativo (você): "Veja os cursos gratuitos", "Conheça o professor",
-  "Acesse →", "Assista à primeira aula", "Veja o Grau I", "Matricule-se na lectio", "Fale comigo no WhatsApp".
+  "Acesse →", "Assista à primeira aula", "Veja o Grau I", "Matricule-se na lectio", "Fale conosco no WhatsApp" (voz institucional).
   Bio: "uma escola online que serve famílias educadoras".
 - Verificar com: `grep -rniP "\b(d|n|pel)?[oa]s?\s+(meu|minha|seu|sua|nosso|nossa)s?\b" --include=*.html .`
 
@@ -182,7 +193,8 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
   o pull request QUANDO o professor pedir, já com todas as alterações acumuladas. Ao entregar, dar o link do PR
   logo no início da resposta (se o anterior já foi publicado, abrir um novo). As alterações já aparecem na prévia
   do Cloudflare do branch: https://<branch-com-hifens>.marlonpevidor.pages.dev
-  (ex.: branch `claude/copy-home` → https://claude-copy-home.marlonpevidor.pages.dev)
+  (ex.: branch `claude/copy-home` → https://claude-copy-home.marlonpevidor.pages.dev; depois da mudança para o
+  projeto novo, https://<branch-com-hifens>.cassiciacum.pages.dev)
   Cloudflare atualiza sozinho em ~1 minuto.
 - Textos em português do Brasil. Mapa do site anterior à reforma do Cassiciacum: `levantamento-site/CONTEUDO.md`
   (pasta local, não versionada).
