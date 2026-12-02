@@ -144,7 +144,7 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - ESPAÇO ENTRE BLOCOS (pedido do professor): dentro de cada camada, a distância visível entre um bloco e o
   seguinte é SEMPRE a mesma. Bloco = rótulo, título, parágrafo, citação (com autor), grupo de botões, lista,
   quadro/cartão, grupo de valores do Pix, foto com legenda. Citação bíblica e referência
-  (`blockquote p` → `cite`) também usam `--block-gap` (pedido do professor, dez./2026). Medidas (`:root`):
+  (`blockquote p` → `cite`): METADE do `--block-gap` (16 px celular / 22 px computador; pedido do professor, dez./2026). Medidas (`:root`):
   `--block-gap` 32 px celular / 44 px computador (entre blocos de uma camada);
   `--box-gap` 22–26 px (entre blocos DENTRO de um quadro/cartão);
   `--tight-gap` 14 px (dentro de um mesmo bloco: dois botões, valores do Pix, nome + linha de baixo);
