@@ -16,9 +16,8 @@ organizado em quatro graus (I a IV).
      "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o percurso" → #cursos e "Conheça o método" → #metodo);
   2. #problema; 3. #causa (`.story`; o rótulo fica fora do `.stack` e ocupa as duas colunas, para a citação de
      Lucas 6:45 ARA alinhar com o título no computador); 4. #virada (*metanoia* com grego, tradução e pronúncia;
-     missão em `.note`); 5. #caminho ("método do iceberg") + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
-     2 × 2; só o Grau I clicável); O rótulo de #cursos é "O percurso". 7. #prova, rótulo "Como decidir" (dois cartões `.pillars.two`: ementa →
-     grau-i/#sobre e "Aulas abertas" → grau-i/#aula-1) e um bloco #depoimentos COMENTADO/oculto; 8. #oferta (lectio
+     Romanos 2:4 ARA; missão em `.note`); 5. #caminho (dois livros, doze meses, quatro encontros) + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
+     2 × 2; só o Grau I clicável); O rótulo de #cursos é "O percurso". 7. #prova, rótulo "Como decidir" (um cartão, "Aulas abertas" → grau-i/#aula-1) e um bloco #depoimentos COMENTADO/oculto; 8. #oferta (lectio
      R$ 247 e collegium R$ 447; botão "Veja como se matricular" → grau-i/#como-funciona); 9. #sobre "Quem conduz"
      (`.byline`, quadro de termos com o item "Livro" `id="livro"`: título em itálico + "(adquira seu exemplar)" em minúsculas, sem itálico, link para a Amazon),
      "A história do Cassiciacum" e "Profissão de fé" → `profissao-de-fe/`); 10. #perguntas; 11. chamada final
