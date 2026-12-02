@@ -98,7 +98,8 @@ organizado em quatro graus (I a IV).
 ## Estilo de escrita — regra obrigatória (preferência do professor)
 - "A casa" só na apresentação do nome (história do Cassiciacum: "é isso que queremos ser: uma casa") e na profissão de fé
   (página e resumo na página inicial); nos demais lugares, "o instituto" ou "o Cassiciacum".
-- O livro do Grau I aparece SEMPRE com o título em português: *A tradição das artes liberais* (Kevin Clark e Ravi Scott Jain).
+- O Grau I estuda DOIS livros (dez./2026), sempre com título em português: *A tradição das artes liberais* (Kevin Clark e
+  Ravi Scott Jain) e *A grande tradição* (Richard M. Gamble).
 - Travessão longo (—), com espaços, no lugar do ponto mediano (·) em rótulos, menu, rodapé, contadores e metadados
   (title, og:title, manifesto). Ex.: "Aula 1 — Apresentação".
 - Os cartões de preço dizem só *Lectio* e *Collegium* (sem "gravada").
@@ -121,7 +122,8 @@ organizado em quatro graus (I a IV).
   e texto sempre na Almeida Revista e Atualizada (ARA), indicada como "(ARA)".
   Jeremias 6:16 (ARA): "Ponde-vos à margem no caminho e vede, perguntai pelas veredas antigas, qual é o bom caminho;
   andai por ele e achareis descanso para a vossa alma".
-- Palavras estrangeiras sempre em itálico (`<em>`): online, app, QR Code, afterschooling, homeschooling, trivium,
+- Quando a frase inteira já está em itálico (`.note`, citações), a palavra estrangeira volta a ser reta (CSS faz isso).
+- Palavras estrangeiras sempre em itálico (`<em>`): iceberg, online, app, QR Code, afterschooling, homeschooling, trivium,
   quadrivium, imago Dei, paideia, frases em latim etc. Exceções: nomes próprios (Logos Online School, YouTube) e
   meta tags/título da aba, que não aceitam itálico. Em rótulos em maiúsculas, o `<em>` usa o itálico da Cormorant Garamond.
   Títulos e descrições das aulas (`MODULOS`) aceitam `<em>`.
@@ -201,5 +203,5 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - Aulas e vídeos do Grau I (hoje 2 aulas, ambas gratuitas e sem vídeo).
 - Datas exatas dos encontros do collegium.
 - Legenda "Fundador do Cassiciacum" abaixo da foto (a confirmar).
-- Página inicial: depoimentos reais (bloco oculto), garantia da Hotmart, descrição do "método do iceberg",
+- Página inicial: depoimentos reais (bloco oculto), garantia da Hotmart, "método iceberg" (texto apagado; o professor vai escrever),
   resposta sobre leitura em inglês, sentido de "continuar custa menos" na oferta.

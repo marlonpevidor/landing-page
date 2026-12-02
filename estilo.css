@@ -460,3 +460,5 @@ a.book-cover:hover { transform: translateY(-2px); }
 /* Link dentro do quadro de termos (Livro → Amazon) */
 .facts dd a { color: var(--cobalt); text-decoration: none; }
 .facts dd a:hover { text-decoration: underline; }
+/* Itálico dentro de frase toda em itálico volta a ser reto (pedido do professor) */
+:is(.note, blockquote p) em { font-style: normal; }
