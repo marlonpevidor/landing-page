@@ -15,8 +15,8 @@ organizado em quatro graus (I a IV).
 - `index.html` (`/`): página inicial do Cassiciacum, em sequência persuasiva (dez./2026). Menu (pedido do professor):
   A transformação (#problema, início da sequência problema → causa → virada → caminho), O percurso (#cursos),
   Quem conduz (#sobre), Perguntas (#perguntas). Os mesmos quatro links (com `../`) na página da profissão de fé. Camadas, nesta ordem:
-  1. abertura (rótulo "Para professores cristãos", H1 "Antes da técnica, *a mente.*", foto com legenda
-     "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o percurso" → #cursos e "Conheça o método" → #metodo);
+  1. abertura (rótulo "Para professores cristãos", H1 "Antes da técnica, *a mente.*", logotipo do Cassiciacum
+     no lugar da antiga foto (`figure.selo`, sem legenda; dez./2026: a página é do instituto, não do professor), botões "Veja o percurso" → #cursos e "Conheça o método" → #metodo);
   2. #problema; 3. #causa (`.story`; o rótulo fica fora do `.stack` e ocupa as duas colunas, para a citação de
      Lucas 6:45 ARA alinhar com o título no computador); 4. #virada (*metanoia* com grego, tradução e pronúncia;
      Romanos 2:4 ARA; missão em `.note`); 5. #caminho (dois livros, doze meses, quatro encontros) + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
@@ -55,8 +55,8 @@ organizado em quatro graus (I a IV).
 - Toda página interna volta à página inicial pela marca do topo (`../`); na página inicial a marca usa `#top`.
 - Marca do topo bem maior que o menu: "CASSICIACUM" 1,15rem (celular 1,05rem) e escudo 38 px (celular 34 px);
   links do menu 0,8rem (celular 0,74rem).
-- Abaixo da foto da abertura: ~30 px visíveis do anel até o nome e ~15 px do nome até a linha de baixo (2:1).
-  No celular: espaço do início da camada até o anel = do anel até o nome = 36 px (`--photo-gap`).
+- Abertura da página inicial: o logotipo (`.selo`) fica à direita no computador e acima do texto no celular, a
+  `--block-gap` do rótulo. (As regras antigas da foto com legenda, `.portrait`/`--photo-gap`, só valem se a foto voltar.)
 - Barra do topo no celular: espaço visível IGUAL (22 px, `--tb-gap`) entre borda, marca, linhas do menu e borda.
 - Links do menu repetem o rótulo da seção de destino; só os BOTÕES usam imperativo.
 - Perguntas frequentes: o texto de cada `<summary>` vai dentro de um `<span>` (senão palavras em `<em>` estouram
@@ -89,17 +89,14 @@ organizado em quatro graus (I a IV).
   (`.hero.solo` sem foto), `.portrait`+`.ring`, `.band` (faixa cobalto; `.band.three`), `.story`, `blockquote`,
   `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.pillars.two`, `.band.four`, `.note`, `.historia`, `.lista`,
   sala de aula (`.player-grid`, `.stage`, `.syllabus`). Títulos com parte final em `<em>` (itálico cobalto).
-- Símbolo (dez./2026): a ARCADA — pórtico de quatro arcos de pedra dentro de um círculo; os quatro arcos são os
-  quatro graus. Substituiu o escudo com a cruz (arquivos antigos guardados em `arquivo-escudo/`, sem uso).
-  Três desenhos, todos gerados por `python3 ferramentas/gerar-logotipo.py` (e os PNG/ICO por
-  `node ferramentas/gerar-icones.js`):
-  - topo das páginas (`<svg class="simbolo">`, 38 px; celular 34 px): arcada larga, traço grosso, `currentColor`
-    (cobalto no tema claro, claro no tema escuro), `aria-hidden` porque o nome "Cassiciacum" vem ao lado;
-  - pequeno (`favicon.svg`, `favicon.ico` 16/32/48, `favicon-16.png`, `favicon-32.png`): grade de 16 px, anel, cornija,
-    quatro vãos de arco e embasamento, cobalto sobre disco creme;
-  - detalhado (`logo-cassiciacum.svg`, `logo-cassiciacum.png` 512 px para o schema.org, `apple-touch-icon.png` 180,
-    `icon-192.png`, `icon-512.png` sobre quadrado creme) e `logo-cassiciacum-creme.svg` (linhas creme, para fundo escuro).
-  Referências de ícone com `?v=2` (subir o número quando os ícones mudarem). Cores: só `--cobalt` #0B2A7A e `--paper` #F3EEE4.
+- Símbolo (dez./2026): a ARCADA — o logotipo ORIGINAL do professor (pórtico de quatro arcos dentro de um círculo;
+  os quatro arcos são os quatro graus), só recolorido para a paleta: cobalto #0B2A7A sobre creme #F3EEE4. NÃO redesenhar
+  (o professor quer o desenho dele). Fontes em `assets/logo/` (`cassiciacum-logo-1080.png` e a versão invertida, creme
+  sobre cobalto). `python3 ferramentas/gerar-icones.py` gera `logo-cassiciacum.png` (disco recortado, fundo
+  transparente: topo das páginas, abertura e schema.org), `favicon.ico` 16/32/48, `favicon-16.png`, `favicon-32.png`,
+  `apple-touch-icon.png` 180, `icon-192.png` e `icon-512.png`. Topo: `<img class="simbolo">` 38 px (celular 34 px),
+  `alt=""` porque o nome vem ao lado. Referências de ícone com `?v=3` (subir quando mudarem).
+  Arquivos do escudo antigo em `arquivo-escudo/`, sem uso.
 - Toda página nova precisa dos `<link>` de ícone, do manifesto e do `theme-color` no `<head>` (copiar de `index.html`).
 - Imagens de compartilhamento: `compartilhar.png` e `grau-i/compartilhar.png`, geradas com
   `node ferramentas/gerar-imagens-compartilhamento.js` (servidor local ligado). NÃO se atualizam sozinhas:
@@ -165,7 +162,6 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
   à linha de base). Conferir com `node ferramentas/medir-blocos.js 390` e `... 1280`: todos os pares devem dar
   32/44, 14, 22–26 ou 16 (a capa do livro soma +12 da sombra).
 - Faixas azuis (`.band`) usam o mesmo `--section-y` das outras camadas (não são mais compactas).
-- Única exceção: a abertura da página inicial no celular (36 px acima da foto, ver acima).
 - Exceção 2 (pedido do professor): em "O professor" ao lado da fotinho (`.byline`), o rótulo e o nome ficam à
   distância de uma troca de linha do texto (altura da linha − altura das maiúsculas ≈ 16–17 px), não do --block-gap.
 - Rodapé usa metade de `--section-y`.
@@ -213,6 +209,5 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - Capa real do livro.
 - Aulas e vídeos do Grau I (hoje 2 aulas, ambas gratuitas e sem vídeo).
 - Datas exatas dos encontros do collegium.
-- Legenda "Fundador do Cassiciacum" abaixo da foto (a confirmar).
 - Página inicial: depoimentos reais (bloco oculto), garantia da Hotmart, "método iceberg" (texto apagado; o professor vai escrever),
   resposta sobre leitura em inglês, sentido de "continuar custa menos" na oferta.
