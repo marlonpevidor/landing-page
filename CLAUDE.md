@@ -56,8 +56,11 @@ organizado em quatro graus (I a IV).
 - Links do menu repetem o rótulo da seção de destino; só os BOTÕES usam imperativo.
 - Perguntas frequentes: o texto de cada `<summary>` vai dentro de um `<span>` (senão palavras em `<em>` estouram
   a largura no celular). Botões com `<em>` no texto também levam `<span>` em volta do texto.
-- Livro na Amazon (seção #livro da página inicial): https://a.co/d/00ePqFWon — QUEBRADO ("Page Not Found");
-  o professor vai mandar o link completo. Não mexer até lá.
+- Livro na Amazon (item "Livro" do quadro da biografia, `id="livro"`): https://a.co/d/04VDEUtd (link enviado pelo
+  professor em dez./2026), sem sublinhado.
+- Grau I: a abertura termina nos botões (a linha "2 aulas — Entrada em qualquer mês — Matrículas…" saiu, a pedido).
+  Links vindos de outra página para `grau-i/#aula-N` rolam só depois do `load` e das fontes, para parar no início
+  da camada #aulas.
 
 ### Passo a passo: abrir a página de um novo grau (II, III, IV)
 1. Copie `grau-i/` para `grau-ii/` (ou iii, iv). Os caminhos `../` continuam válidos.
@@ -192,7 +195,7 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 
 ## Pendências conhecidas
 - Links da Hotmart (`HOTMART_LECTIO_URL`, `HOTMART_COLLEGIUM_URL`) em `grau-i/index.html`.
-- Link da Amazon quebrado (#livro); capa real do livro.
+- Capa real do livro.
 - Aulas e vídeos do Grau I (hoje 2 aulas, ambas gratuitas e sem vídeo).
 - Datas exatas dos encontros do collegium.
 - Legenda "Fundador do Cassiciacum" abaixo da foto (a confirmar).

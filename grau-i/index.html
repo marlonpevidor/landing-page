@@ -55,7 +55,6 @@
           <a class="btn btn-primary" id="cta-assistir" href="#aulas">Assista às aulas gratuitas</a>
           <a class="btn btn-ghost" href="#como-funciona">Veja como funciona</a>
         </div>
-        <ul class="facts-inline"><li id="meta-count">aulas</li><li>Entrada em qualquer mês</li><li>Matrículas a partir de dezembro de 2026</li></ul>
       </div>
     </div>
   </section>
@@ -339,7 +338,6 @@ function render() {
     const b = e.target.closest(".lesson");
     if (b) { location.hash = "aula-" + (+b.dataset.i + 1); }
   });
-  $("#meta-count").textContent = `${lessons.length} aulas`;
   atualizarLista();
 }
 
@@ -470,7 +468,14 @@ document.querySelectorAll(".matricula").forEach((a) => {
   a.replaceWith(b);
 });
 
-if (!fromHash(true)) show(prog.ultima !== null && acessivel(lessons[prog.ultima]) ? prog.ultima : 0, false);
+// Chegando de outra página com #aula-N: rola só depois que a barra do topo foi medida (site.js), as fontes e as
+// imagens carregaram; antes disso a altura da página ainda muda e a rolagem parava fora do início da camada.
+if (fromHash(false)) {
+  window.addEventListener("load", () => {
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() =>
+      requestAnimationFrame(() => $("#aulas").scrollIntoView({ behavior: "instant" })));
+  });
+} else show(prog.ultima !== null && acessivel(lessons[prog.ultima]) ? prog.ultima : 0, false);
 </script>
 </body>
 </html>
