@@ -115,6 +115,7 @@ organizado em quatro graus (I a IV).
   Evitar: "da sua", "do seu", "na sua", "no seu", "à sua", "ao seu", "pela sua", "a sua jornada".
 - Exceção: quando "todo/toda/todos/todas" exige o artigo ("todo o meu poder", "toda a sua vida").
 - Exceção: citações literais (Bíblia, outros autores) ficam como no original.
+- Exceção: possessivo substantivado ("o Senhor ordena aos seus", isto é, aos que são dele) leva o artigo.
 - Vale também para textos tirados do material do professor: corrigir ao copiar.
 - Referências bíblicas: sempre "Livro capítulo:versículo" com dois-pontos (ex.: Jeremias 6:16), nunca ponto,
   e texto sempre na Almeida Revista e Atualizada (ARA), indicada como "(ARA)".
@@ -142,10 +143,11 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - Botões lado a lado ou empilhados têm a mesma largura.
 - ESPAÇO ENTRE BLOCOS (pedido do professor): dentro de cada camada, a distância visível entre um bloco e o
   seguinte é SEMPRE a mesma. Bloco = rótulo, título, parágrafo, citação (com autor), grupo de botões, lista,
-  quadro/cartão, grupo de valores do Pix, foto com legenda. Medidas (`:root`):
+  quadro/cartão, grupo de valores do Pix, foto com legenda. Citação bíblica e referência
+  (`blockquote p` → `cite`) também usam `--block-gap` (pedido do professor, dez./2026). Medidas (`:root`):
   `--block-gap` 32 px celular / 44 px computador (entre blocos de uma camada);
   `--box-gap` 22–26 px (entre blocos DENTRO de um quadro/cartão);
-  `--tight-gap` 14 px (dentro de um mesmo bloco: dois botões, valores do Pix, nome + linha de baixo, citação + autor);
+  `--tight-gap` 14 px (dentro de um mesmo bloco: dois botões, valores do Pix, nome + linha de baixo);
   `--list-gap` 16 px (itens de uma lista). Nunca usar outros valores de gap/margem entre blocos.
   Isso só funciona porque TODO bloco de texto tem `text-box: trim-both cap alphabetic` (vai da altura das maiúsculas
   à linha de base). Conferir com `node ferramentas/medir-blocos.js 390` e `... 1280`: todos os pares devem dar
