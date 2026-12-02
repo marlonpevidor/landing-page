@@ -40,6 +40,9 @@ organizado em quatro graus (I a IV).
 - Saíram do site (nov./2026): a página da mentoria, a página do curso gratuito antigo (iecc) e a oferta via Pix.
   `_redirects` (Cloudflare Pages) manda `/mentoria/` e `/iecc/` para `/grau-i/` (301).
   `pix.js` e `qrcode.js` continuam no repositório, mas NÃO são carregados por nenhuma página.
+- CACHE: `estilo.css`, `site.js` e `mestres.js` são chamados com `?v=AAAAMMDD` em todas as páginas. A cada mudança
+  nesses arquivos, trocar o número em TODAS as páginas (senão o celular pode usar o arquivo antigo e quebrar o layout,
+  como aconteceu em 02/12/2026 com o logotipo da abertura esticado).
 - `site.js` (em todas as páginas, `defer`): mede a altura real da barra do topo e grava em `--topbar-h`;
   `html { scroll-padding-top: calc(var(--topbar-h) - 1px) }` faz os links do menu pararem exatamente no início
   da camada. Toda página nova precisa de `site.js`.
