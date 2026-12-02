@@ -117,7 +117,7 @@ i[lang="la"], em { font-style: italic; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; font-family: var(--font-body); font-weight: 600; letter-spacing: 0.12em; font-size: 1.15rem; text-transform: uppercase; color: var(--ink); text-decoration: none; }
-.crest { width: 38px; height: 38px; flex: none; color: var(--cobalt); }
+.simbolo { width: 38px; height: 38px; flex: none; color: var(--cobalt); }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
 .topbar nav a { font-weight: 600; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: .5rem .35rem; } /* área de toque maior */
 .topbar nav a:hover { color: var(--cobalt); }
@@ -348,7 +348,7 @@ footer span { font-size: .85rem; font-weight: 600; letter-spacing: .14em; text-t
   .topbar nav { justify-content: center; gap: 2px 1rem; max-width: 22rem; }
   .topbar nav a { font-size: .74rem; line-height: 1; padding: var(--tap-y) .4rem; }
   .brand { font-size: 1.05rem; }
-  .crest { width: 34px; height: 34px; }
+  .simbolo { width: 34px; height: 34px; }
   .about img, .book-cover { margin-inline: auto; }
 }
 @media (max-width: 400px) {

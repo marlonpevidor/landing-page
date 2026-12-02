@@ -89,13 +89,18 @@ organizado em quatro graus (I a IV).
   (`.hero.solo` sem foto), `.portrait`+`.ring`, `.band` (faixa cobalto; `.band.three`), `.story`, `blockquote`,
   `.paths`/`.path`, `.pillars`/`.pillar`, `.destiny`, `.about`, `.facts`, `.faq`, `.final`, `.pillars.two`, `.band.four`, `.note`, `.historia`, `.lista`,
   sala de aula (`.player-grid`, `.stage`, `.syllabus`). Títulos com parte final em `<em>` (itálico cobalto).
-- Símbolo: escudo com ponta no topo e, dentro, a cruz "cross-fill" da Phosphor Icons (licença MIT), em `currentColor`
-  (cobalto no topo claro). Escolha do professor: não trocar sem pedir. Proporção: linha 2,3 (viewBox 40), cruz em
-  escala 0.08 centralizada em (20, 19.2).
-- Ícones (escudo cobalto preenchido, cruz creme): `favicon.svg` (aba), `favicon-32.png`, `favicon.ico`, `icon-192.png`
-  e `apple-touch-icon.png` (180x180, fundo creme, usado por favoritos e tela inicial do iPhone/Firefox iOS),
-  além de `manifest.webmanifest` (ícones `icon-192-fundo.png` e `icon-512.png`, fundo creme).
-  Toda página nova precisa dos `<link>` de ícone, do manifesto e do `theme-color` no `<head>` (copiar de `index.html`).
+- Símbolo (dez./2026): a ARCADA — pórtico de quatro arcos de pedra dentro de um círculo; os quatro arcos são os
+  quatro graus. Substituiu o escudo com a cruz (arquivos antigos guardados em `arquivo-escudo/`, sem uso).
+  Três desenhos, todos gerados por `python3 ferramentas/gerar-logotipo.py` (e os PNG/ICO por
+  `node ferramentas/gerar-icones.js`):
+  - topo das páginas (`<svg class="simbolo">`, 38 px; celular 34 px): arcada larga, traço grosso, `currentColor`
+    (cobalto no tema claro, claro no tema escuro), `aria-hidden` porque o nome "Cassiciacum" vem ao lado;
+  - pequeno (`favicon.svg`, `favicon.ico` 16/32/48, `favicon-16.png`, `favicon-32.png`): grade de 16 px, anel, cornija,
+    quatro vãos de arco e embasamento, cobalto sobre disco creme;
+  - detalhado (`logo-cassiciacum.svg`, `logo-cassiciacum.png` 512 px para o schema.org, `apple-touch-icon.png` 180,
+    `icon-192.png`, `icon-512.png` sobre quadrado creme) e `logo-cassiciacum-creme.svg` (linhas creme, para fundo escuro).
+  Referências de ícone com `?v=2` (subir o número quando os ícones mudarem). Cores: só `--cobalt` #0B2A7A e `--paper` #F3EEE4.
+- Toda página nova precisa dos `<link>` de ícone, do manifesto e do `theme-color` no `<head>` (copiar de `index.html`).
 - Imagens de compartilhamento: `compartilhar.png` e `grau-i/compartilhar.png`, geradas com
   `node ferramentas/gerar-imagens-compartilhamento.js` (servidor local ligado). NÃO se atualizam sozinhas:
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
