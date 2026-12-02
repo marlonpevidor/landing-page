@@ -93,6 +93,8 @@ organizado em quatro graus (I a IV).
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
 
 ## Estilo de escrita — regra obrigatória (preferência do professor)
+- "A casa" só na apresentação do nome (história do Cassiciacum: "é isso que queremos ser: uma casa") e na profissão de fé
+  (página e resumo na página inicial); nos demais lugares, "o instituto" ou "o Cassiciacum".
 - O livro do Grau I aparece SEMPRE com o título em português: *A tradição das artes liberais* (Kevin Clark e Ravi Scott Jain).
 - Travessão longo (—), com espaços, no lugar do ponto mediano (·) em rótulos, menu, rodapé, contadores e metadados
   (title, og:title, manifesto). Ex.: "Aula 1 — Apresentação".
