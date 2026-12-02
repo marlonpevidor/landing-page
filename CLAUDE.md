@@ -9,30 +9,27 @@ organizado em quatro graus (I a IV).
 - Todas as páginas seguem o MESMO modelo estético e usam só `estilo.css`. Partes comuns: barra clara no topo
   (escudo + "Marlon Pevidor"; menu à direita; no celular, marca e menu centralizados), seções separadas por linhas
   finas, rodapé com *Nisi Dominus, frustra.* e a fonte "Salmo 127:1".
-- `index.html` (`/`): página inicial do Cassiciacum, em sequência persuasiva (dez./2026). Menu: O caminho (#caminho),
-  Quem conduz (#sobre), Os graus (#cursos), Perguntas (#perguntas). Camadas, nesta ordem:
+- `index.html` (`/`): página inicial do Cassiciacum, em sequência persuasiva (dez./2026). Menu (pedido do professor):
+  A transformação (#problema, início da sequência problema → causa → virada → caminho), O percurso (#cursos),
+  Quem conduz (#sobre), Perguntas (#perguntas). Os mesmos quatro links (com `../`) na página da profissão de fé. Camadas, nesta ordem:
   1. abertura (rótulo "Para professores cristãos", H1 "Antes da técnica, *a mente.*", foto com legenda
-     "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o Grau I" e "Conheça o método" → #caminho);
-  2. #problema ("nós, professores", atrás da próxima técnica); 3. #causa (`.story`: a ideia da neutralidade,
-     antropologia bíblica, citação de Lucas 6:45 ARA); 4. #virada (*metanoia* com grego, tradução e pronúncia; missão
-     em `.note`); 5. #caminho (um livro, doze meses, quatro encontros; "método do iceberg") + faixa #metodo
-     (`.band.four`); 6. #sobre "Quem conduz" (`.byline`, 27 anos de sala, 17 sem integrar fé e pedagogia, quadro de
-     termos, "A história do Cassiciacum" e "Profissão de fé" com botão → `profissao-de-fe/`); 7. #prova (três cartões
-     do que existe: ementa PGMAFT → grau-i/#sobre, o livro → Amazon, `id="livro"`, a aula aberta → grau-i/#aula-1) e
-     um bloco #depoimentos COMENTADO/oculto, sem texto, para uso futuro; 8. #cursos (os quatro graus, cartões 2 × 2;
-     só o Grau I clicável); 9. #oferta (lectio R$ 247 e collegium R$ 447, mesmos valores de grau-i; botão
-     "Veja como se matricular" → grau-i/#como-funciona; comentário sobre a garantia não confirmada);
-     11. #perguntas (tempo, leitura em inglês, confessionalidade com link, escola não clássica, continuidade);
-     12. chamada final ("Veja o Grau I" + WhatsApp; "Matrículas a partir de fevereiro de 2027", que vem do código).
+     "Marlon Pevidor / Fundador do Cassiciacum", botões "Veja o percurso" → #cursos e "Conheça o método" → #metodo);
+  2. #problema; 3. #causa (`.story`; o rótulo fica fora do `.stack` e ocupa as duas colunas, para a citação de
+     Lucas 6:45 ARA alinhar com o título no computador); 4. #virada (*metanoia* com grego, tradução e pronúncia;
+     Romanos 2:4 ARA; missão em `.note`); 5. #caminho (dois livros, doze meses, quatro encontros) + faixa #metodo (`.band.four`); 6. #cursos (os quatro graus,
+     2 × 2; só o Grau I clicável); O rótulo de #cursos é "O percurso". 7. #prova, rótulo "Como decidir" (um cartão, "Aulas abertas" → grau-i/#aula-1) e um bloco #depoimentos COMENTADO/oculto; 8. #oferta (lectio
+     R$ 247 e collegium R$ 447; botão "Veja como se matricular" → grau-i/#como-funciona); 9. #sobre "Quem conduz"
+     (`.byline`, quadro de termos com o item "Livro" `id="livro"`: título em itálico + "(adquira seu exemplar)" em minúsculas, sem itálico, link para a Amazon),
+     "A história do Cassiciacum" e "Profissão de fé" → `profissao-de-fe/`); 10. #perguntas; 11. chamada final
+     ("Veja o Grau I" + WhatsApp; "Matrículas a partir de dezembro de 2026; aulas a partir de fevereiro de 2027.").
   Os links de pagamento ficam SÓ em grau-i (constantes da Hotmart); a página inicial leva para lá.
 - `profissao-de-fe/index.html` (`/profissao-de-fe/`): profissão de fé do Cassiciacum (Confissão de Fé Batista de
-  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial (`../#cursos`, `../#livro`,
-  `../#sobre`). Camadas: abertura `.hero.solo` só com o H1; uma camada por H2 (`.stack`); as duas listas em
-  `ul.lista` (✦ azul, começo de cada item em `<strong>`); fecho em itálico centralizado (`section.center` + `.note`).
+  1689 e visão de mundo da educação cristã clássica). Menu igual ao da página inicial. Camadas: abertura `.hero.solo` com o H1, o H2 "A confissão que a casa recebe" e o parágrafo; depois uma camada por H2 (`.stack`); as duas listas em
+  `ul.lista` (✦ azul, começo de cada item em `<strong>`); sem fecho próprio (o lema fica só no rodapé).
   Usa a imagem de compartilhamento da página inicial. Não há sitemap no site.
 - `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
-  Como funciona, Aulas, Perguntas, Cassiciacum (`../#cursos`). Camadas: abertura (`.hero.solo`), #sobre (`.story`
-  + Jeremias 6:16), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
+  Como funciona, Sala de aula, O percurso (`../#cursos`), Perguntas. Camadas: abertura (`.hero.solo`, rótulo
+  "Grau I do Cassiciacum (1 ano)"), #sobre (`.story` + Jeremias 6:16, alinhada com o título), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
   com preços e botões de matrícula, seguidos de `.note`), #aulas (sala de aula), #perguntas, chamada final.
 - Saíram do site (nov./2026): a página da mentoria, a página do curso gratuito antigo (iecc) e a oferta via Pix.
   `_redirects` (Cloudflare Pages) manda `/mentoria/` e `/iecc/` para `/grau-i/` (301).
@@ -48,7 +45,7 @@ organizado em quatro graus (I a IV).
   só vai para a próxima aula publicada E gratuita. Contador: "{publicadas} de {total} aulas publicadas · {n} gratuitas"
   (gratuitas = publicadas e gratuitas). O bloqueio é só visual: o link do YouTube fica no código-fonte.
 - Constantes no topo do script de cada grau: `HOTMART_LECTIO_URL` e `HOTMART_COLLEGIUM_URL` (links de pagamento).
-  Vazias → botões desativados com "Matrículas em fevereiro de 2027".
+  Vazias → botões desativados com "Matrículas em dezembro de 2026".
 - Toda página interna volta à página inicial pela marca do topo (`../`); na página inicial a marca usa `#top`.
 - Marca do topo bem maior que o menu: "MARLON PEVIDOR" 1,15rem (celular 1,05rem) e escudo 38 px (celular 34 px);
   links do menu 0,8rem (celular 0,74rem).
@@ -58,8 +55,11 @@ organizado em quatro graus (I a IV).
 - Links do menu repetem o rótulo da seção de destino; só os BOTÕES usam imperativo.
 - Perguntas frequentes: o texto de cada `<summary>` vai dentro de um `<span>` (senão palavras em `<em>` estouram
   a largura no celular). Botões com `<em>` no texto também levam `<span>` em volta do texto.
-- Livro na Amazon (seção #livro da página inicial): https://a.co/d/00ePqFWon — QUEBRADO ("Page Not Found");
-  o professor vai mandar o link completo. Não mexer até lá.
+- Livro na Amazon (item "Livro" do quadro da biografia, `id="livro"`): https://a.co/d/04VDEUtd (link enviado pelo
+  professor em dez./2026), sem sublinhado.
+- Grau I: a abertura termina nos botões (a linha "2 aulas — Entrada em qualquer mês — Matrículas…" saiu, a pedido).
+  Links vindos de outra página para `grau-i/#aula-N` rolam só depois do `load` e das fontes, para parar no início
+  da camada #aulas.
 
 ### Passo a passo: abrir a página de um novo grau (II, III, IV)
 1. Copie `grau-i/` para `grau-ii/` (ou iii, iv). Os caminhos `../` continuam válidos.
@@ -95,8 +95,13 @@ organizado em quatro graus (I a IV).
   gerar de novo quando a abertura mudar e aumentar o `?v=N` na meta `og:image`.
 
 ## Estilo de escrita — regra obrigatória (preferência do professor)
+- "A casa" só na apresentação do nome (história do Cassiciacum: "é isso que queremos ser: uma casa") e na profissão de fé
+  (página e resumo na página inicial); nos demais lugares, "o instituto" ou "o Cassiciacum".
+- O Grau I estuda DOIS livros (dez./2026), sempre com título em português: *A tradição das artes liberais* (Kevin Clark e
+  Ravi Scott Jain) e *A grande tradição* (Richard M. Gamble).
 - Travessão longo (—), com espaços, no lugar do ponto mediano (·) em rótulos, menu, rodapé, contadores e metadados
-  (title, og:title, manifesto). Ex.: "Grau I do Cassiciacum — 1 ano", "Aula 1 — Apresentação".
+  (title, og:title, manifesto). Ex.: "Aula 1 — Apresentação".
+- Os cartões de preço dizem só *Lectio* e *Collegium* (sem "gravada").
 - Palavra grega sempre com tradução e pronúncia aportuguesada: *metanoia* (μετάνοια, lê-se me-ta-NÓI-a).
 - "a DECC"; a DECC é "herdeira da Reforma". (O Cassiciacum, na profissão de fé: "herdeiro da Reforma".)
 - Não inventar depoimentos, números, resultados nem datas; não usar escassez ou urgência falsas.
@@ -110,12 +115,14 @@ organizado em quatro graus (I a IV).
   Evitar: "da sua", "do seu", "na sua", "no seu", "à sua", "ao seu", "pela sua", "a sua jornada".
 - Exceção: quando "todo/toda/todos/todas" exige o artigo ("todo o meu poder", "toda a sua vida").
 - Exceção: citações literais (Bíblia, outros autores) ficam como no original.
+- Exceção: possessivo substantivado ("o Senhor ordena aos seus", isto é, aos que são dele) leva o artigo.
 - Vale também para textos tirados do material do professor: corrigir ao copiar.
 - Referências bíblicas: sempre "Livro capítulo:versículo" com dois-pontos (ex.: Jeremias 6:16), nunca ponto,
   e texto sempre na Almeida Revista e Atualizada (ARA), indicada como "(ARA)".
   Jeremias 6:16 (ARA): "Ponde-vos à margem no caminho e vede, perguntai pelas veredas antigas, qual é o bom caminho;
   andai por ele e achareis descanso para a vossa alma".
-- Palavras estrangeiras sempre em itálico (`<em>`): online, app, QR Code, afterschooling, homeschooling, trivium,
+- Quando a frase inteira já está em itálico (`.note`, citações), a palavra estrangeira volta a ser reta (CSS faz isso).
+- Palavras estrangeiras sempre em itálico (`<em>`): iceberg, online, app, QR Code, afterschooling, homeschooling, trivium,
   quadrivium, imago Dei, paideia, frases em latim etc. Exceções: nomes próprios (Logos Online School, YouTube) e
   meta tags/título da aba, que não aceitam itálico. Em rótulos em maiúsculas, o `<em>` usa o itálico da Cormorant Garamond.
   Títulos e descrições das aulas (`MODULOS`) aceitam `<em>`.
@@ -137,10 +144,11 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 - Botões lado a lado ou empilhados têm a mesma largura.
 - ESPAÇO ENTRE BLOCOS (pedido do professor): dentro de cada camada, a distância visível entre um bloco e o
   seguinte é SEMPRE a mesma. Bloco = rótulo, título, parágrafo, citação (com autor), grupo de botões, lista,
-  quadro/cartão, grupo de valores do Pix, foto com legenda. Medidas (`:root`):
+  quadro/cartão, grupo de valores do Pix, foto com legenda. Citação bíblica e referência
+  (`blockquote p` → `cite`): METADE do `--block-gap` (16 px celular / 22 px computador; pedido do professor, dez./2026). Medidas (`:root`):
   `--block-gap` 32 px celular / 44 px computador (entre blocos de uma camada);
   `--box-gap` 22–26 px (entre blocos DENTRO de um quadro/cartão);
-  `--tight-gap` 14 px (dentro de um mesmo bloco: dois botões, valores do Pix, nome + linha de baixo, citação + autor);
+  `--tight-gap` 14 px (dentro de um mesmo bloco: dois botões, valores do Pix, nome + linha de baixo);
   `--list-gap` 16 px (itens de uma lista). Nunca usar outros valores de gap/margem entre blocos.
   Isso só funciona porque TODO bloco de texto tem `text-box: trim-both cap alphabetic` (vai da altura das maiúsculas
   à linha de base). Conferir com `node ferramentas/medir-blocos.js 390` e `... 1280`: todos os pares devem dar
@@ -190,9 +198,9 @@ O modelo é alinhado à esquerda: "right" maior que "left" é normal; o que prec
 
 ## Pendências conhecidas
 - Links da Hotmart (`HOTMART_LECTIO_URL`, `HOTMART_COLLEGIUM_URL`) em `grau-i/index.html`.
-- Link da Amazon quebrado (#livro); capa real do livro.
+- Capa real do livro.
 - Aulas e vídeos do Grau I (hoje 2 aulas, ambas gratuitas e sem vídeo).
 - Datas exatas dos encontros do collegium.
 - Legenda "Fundador do Cassiciacum" abaixo da foto (a confirmar).
-- Página inicial: depoimentos reais (bloco oculto), garantia da Hotmart, descrição do "método do iceberg",
+- Página inicial: depoimentos reais (bloco oculto), garantia da Hotmart, "método iceberg" (texto apagado; o professor vai escrever),
   resposta sobre leitura em inglês, sentido de "continuar custa menos" na oferta.

@@ -151,7 +151,7 @@ section.band + section, section + section.band { border-top: 0; }
 
 /* duas colunas: texto e citação */
 .story .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--block-gap) clamp(2rem, 5vw, 5rem); align-items: start; }
-blockquote { margin: 0; padding-left: 1.4rem; border-left: 2px solid var(--azure); display: grid; gap: var(--tight-gap); }
+blockquote { margin: 0; padding-left: 1.4rem; border-left: 2px solid var(--azure); display: grid; gap: calc(var(--block-gap) / 2); }
 blockquote p { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.25; font-style: italic; }
 blockquote cite { font-style: normal; font-size: .85rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--azure); }
 
@@ -447,10 +447,18 @@ a.book-cover:hover { transform: translateY(-2px); }
 /* lista com destaque no começo de cada item (página da profissão de fé) */
 .lista { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--list-gap); max-width: var(--measure); }
 .lista li { position: relative; padding-left: 1.4rem; }
-.lista li::before { content: "✦"; position: absolute; left: 0; top: .1em; color: var(--azure); font-size: .85rem; }
+.lista li::before { content: "✦"; position: absolute; left: 0; top: -.2em; color: var(--azure); font-size: .85rem; }
 .center .note { text-align: center; }
 /* compensação óptica: quando o título abre a camada sem rótulo acima, as hastes altas (f, d, l) e os acentos
    sobem além da altura das maiúsculas; 0,1em devolve o mesmo espaço visível de cima e de baixo */
 .hero-copy > h1:first-child { margin-top: .1em; }
 /* botão logo abaixo de uma nota (camada da oferta, na página inicial) */
 .note + .actions { margin-top: var(--block-gap); }
+
+/* Rótulo da camada .story ocupando as duas colunas: a citação da direita alinha com o título */
+.story .wrap > .caps { grid-column: 1 / -1; }
+/* Link dentro do quadro de termos (Livro → Amazon) */
+.facts dd a { color: var(--cobalt); text-decoration: none; }
+.facts dd a:hover { text-decoration: underline; }
+/* Itálico dentro de frase toda em itálico volta a ser reto (pedido do professor) */
+:is(.note, blockquote p) em { font-style: normal; }
