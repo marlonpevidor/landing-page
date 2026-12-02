@@ -29,7 +29,7 @@ organizado em quatro graus (I a IV).
   `ul.lista` (✦ azul, começo de cada item em `<strong>`); sem fecho próprio (o lema fica só no rodapé).
   Usa a imagem de compartilhamento da página inicial. Não há sitemap no site.
 - `grau-i/index.html` (`/grau-i/`): página do Grau I (feita a partir da antiga página de curso). Menu: O grau,
-  Como funciona, Aulas, Perguntas, O percurso (`../#cursos`). Camadas: abertura (`.hero.solo`, rótulo
+  Como funciona, Sala de aula, O percurso (`../#cursos`), Perguntas. Camadas: abertura (`.hero.solo`, rótulo
   "Grau I do Cassiciacum (1 ano)"), #sobre (`.story` + Jeremias 6:16, alinhada com o título), faixa PGMAFT (`.band`), #para-quem (`.paths.three`), #como-funciona (dois cartões `.pillars.two`
   com preços e botões de matrícula, seguidos de `.note`), #aulas (sala de aula), #perguntas, chamada final.
 - Saíram do site (nov./2026): a página da mentoria, a página do curso gratuito antigo (iecc) e a oferta via Pix.

@@ -447,7 +447,7 @@ a.book-cover:hover { transform: translateY(-2px); }
 /* lista com destaque no começo de cada item (página da profissão de fé) */
 .lista { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--list-gap); max-width: var(--measure); }
 .lista li { position: relative; padding-left: 1.4rem; }
-.lista li::before { content: "✦"; position: absolute; left: 0; top: .1em; color: var(--azure); font-size: .85rem; }
+.lista li::before { content: "✦"; position: absolute; left: 0; top: -.2em; color: var(--azure); font-size: .85rem; }
 .center .note { text-align: center; }
 /* compensação óptica: quando o título abre a camada sem rótulo acima, as hastes altas (f, d, l) e os acentos
    sobem além da altura das maiúsculas; 0,1em devolve o mesmo espaço visível de cima e de baixo */
