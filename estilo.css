@@ -462,3 +462,9 @@ a.book-cover:hover { transform: translateY(-2px); }
 .facts dd a:hover { text-decoration: underline; }
 /* Itálico dentro de frase toda em itálico volta a ser reto (pedido do professor) */
 :is(.note, blockquote p) em { font-style: normal; }
+/* Mestres (Quem conduz): um cartão por mestre, desenhado por mestres.js. Cada cartão repete o desenho de .story:
+   texto à esquerda, quadro de termos à direita; entre cartões, linha fina. */
+.story .mestres { grid-column: 1 / -1; display: grid; gap: var(--block-gap); }
+.mestre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--block-gap) clamp(2rem, 5vw, 5rem); align-items: start; }
+.mestre + .mestre { border-top: 1px solid var(--rule); padding-top: var(--block-gap); }
+@media (max-width: 960px) { .mestre { grid-template-columns: minmax(0, 1fr); } }
